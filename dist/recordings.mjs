@@ -75,7 +75,7 @@ const externalAudio={
  'murail-gondwana':['Orchestre National de France / Yves Prin','https://www.tristanmurail.com/en/discographie.html','https://www.tristanmurail.com/audio/TR1572.mp3','作曲家官网试听'],
  'vivaldi-spring':['Arabella Steinbacher / Münchener Kammerorchester（PENTATONE）','four-seasons','5186746/track-3.mp3'],
  'schubert-linden':['Ian Bostridge / Thomas Adès（PENTATONE）','schubert-famous-pieces','5186931/track-16.mp3'],
- 'scriabin-ecstasy':['JoAnn Falletta 指挥（GSI Artists）','https://www.gsiartists.com/joann-falletta-scriabin/','https://www.gsiartists.com/wp-content/uploads/2023/01/Scriabin-The-Poem-of-Ecstacy.wav#t=845','经纪机构官方录音 · 自 14:05 起'],
+ 'scriabin-ecstasy':['JoAnn Falletta 指挥（GSI Artists）','https://www.gsiartists.com/joann-falletta-scriabin/','https://www.gsiartists.com/wp-content/uploads/2023/01/Scriabin-The-Poem-of-Ecstacy.wav#t=1033.86','经纪机构官方录音 · 17:14 小号起奏'],
  'shosta7':['Czech Philharmonic / Semyon Bychkov（PENTATONE）','shostakovich-symphonies-nos-5-7','5187660/PTC5187660_02_01_044k_2ch_60sec.mp3'],
  'messiaen-curlew':['Pierre-Laurent Aimard，钢琴（PENTATONE）','messiaen-catalogue-doiseaux','5186670/track-13.mp3'],
  schubert:['Francesco Piemontesi，钢琴（PENTATONE）','schubert-last-piano-sonatas','5186742/track-11.mp3'],
