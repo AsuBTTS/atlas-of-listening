@@ -1,4 +1,5 @@
 import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=14';
+import {setupChrome} from './chrome.mjs?v=15';
 import {plate} from './plates.mjs?v=12';
 import {master,media,film} from './recordings.mjs?v=14';
 import {fitRelief} from './layout.mjs?v=12';
@@ -16,6 +17,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let motion=!reduced.matches, stage=-1, beat=-1, step=1, field=null, currentWork=-1, portraitID='', frame=0, tickMark=-1;
 let folk = new Map([['schubert',{id:'schubert',name:'舒伯特',life:'1797–1828',artist:'Josef Kupelwieser',license:'公有领域',source:'https://commons.wikimedia.org/wiki/File:1821_Drawing_of_Franz_Schubert_by_Josef_Kupelwieser.jpg'}]]);
 let float;
+const chrome=setupChrome({poster:post,field:$('field'),sound:$('sound-play'),reduced:()=>!motion});
 let continuous=false, queueStage=-1, movieSequence=0, ytAPI=null, ytCurrent=null;
 const sound=media({audio:$('audio'),button:$('sound-play'),ended:()=>advanceTrack(),external:()=>{const w=field?.works[currentWork],movie=w&&film(w[2]);if(movie)openPerformance(w,movie);else openListening(false)},state(copy,mode){
  $('audio-status').textContent=copy;
@@ -63,7 +65,7 @@ function renderFace(id){
  if(!p)return;
  const format=p.format==='svg'?'svg':'webp', path='portraits/'+id+'.'+format+'?v=12';
  $('face').dataset.person=id;$('face').dataset.format=format;
- if($('face-image').getAttribute('src')!==path)$('face-image').src=path;
+ if($('face-image').getAttribute('src')!==path){$('face-image').src=path;if(motion)$('face').animate([{clipPath:'inset(100% 0 0 0)',transform:'translateY(18px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:820,easing:'cubic-bezier(.2,.8,.2,1)'});}
  $('face').setAttribute('aria-label','查看'+p.name+'的肖像和曲目');
  text($('face-name'),p.name+' · '+p.life);
 }
@@ -190,9 +192,11 @@ function renderStage(i){
  $('chorus-art').hidden=field.id!=='beethoven-choral';
  post.dataset.plate=field.plate;post.dataset.era=String(field.era);post.dataset.chapter=field.id;
  for(const [key,val] of Object.entries({paper:bg,'ink-color':fg,accent,second,fx:field.pose[0]+'%',fy:field.pose[1]+'%',fw:field.pose[2]+'%',fh:field.pose[3]+'%'}))post.style.setProperty('--'+key,val);
- text($('stamp'),field.mark);text($('code'),field.tag);text($('period'),field.id==='coda'?field.period:eras[field.era]+'  /  '+field.period);text($('title'),field.title);
+ for(const [key,val] of Object.entries({paper:bg,'ink-color':fg,accent,second}))document.documentElement.style.setProperty('--'+key,val);
+ chrome.stage(i,panels.length,field,eras[field.era],motion);
+ text($('stamp'),field.mark);text($('code'),field.tag);text($('period'),field.id==='coda'?field.period:eras[field.era]+' · '+field.period);chrome.title($('title'),field.title);
  ink.innerHTML=plate(field.plate);
- if(motion)$('head').animate([{opacity:.22,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:590,easing:'ease-out'});
+ if(motion)chrome.enter();
  for(const [j,b] of Array.from($('rail').children).entries())b.setAttribute('aria-current',String(j===field.era));
  float?.show(field,!motion);queueLayout();
  currentWork=-1;
@@ -202,7 +206,7 @@ function renderStage(i){
 function renderBeat(j,ix){
  beat=j;const [t,c,next]=field.beats[j];text($('cue-title'),t);text($('cue-copy'),c);
  text($('next'),next);$('back').disabled=ix===0;
- post.dataset.beat=String(j);
+ post.dataset.beat=String(j);chrome.beat(j,field.beats.length,motion);
  const follow=field.workByBeat?.[j];
  const prior=field.workByBeat?.[j===0?1:0];
  if(currentWork<0||(!continuous&&follow!==undefined&&follow!==prior&&follow!==currentWork))choose(follow??0);
@@ -214,7 +218,7 @@ function readScroll(){
  if(beat!==j)renderBeat(j,ix);
  const amount=motion?clamp((u-i*2+.16)*.88,.04,1):j;
  post.style.setProperty('--flow',amount.toFixed(3));float?.input(amount);
- tickMark=ix;post.dataset.step=String(ix);
+ tickMark=ix;post.dataset.step=String(ix);post.style.setProperty('--progress',(events.length>1?ix/(events.length-1):1).toFixed(4));
 }
 function queue(){if(!frame)frame=requestAnimationFrame(readScroll)}
 window.addEventListener('scroll',queue,{passive:true});
@@ -241,7 +245,8 @@ document.addEventListener('keydown',e=>{
 eras.forEach((era,i)=>{$('rail').append(button(era,()=>go(absolute(panels.findIndex(p=>p.era===i),0),false)));});
 panels.forEach((p,i)=>{
  const n=button('',()=>{$('index').close();go(absolute(i,0),false)}), title=document.createElement('b'),period=document.createElement('small');
- title.textContent=p.title;period.textContent=eras[p.era]+' · '+p.period;n.append(title,period);$('chapter-list').append(n);
+ const no=document.createElement('span');no.className='no';no.textContent=String(i+1).padStart(2,'0');
+ title.textContent=p.title;period.textContent=eras[p.era]+' · '+p.period;n.append(no,title,period);n.style.setProperty('--c',p.colors[2]);$('chapter-list').append(n);
 });
 $('index-open').onclick=()=>$('index').showModal();
 fetch('portraits.json?v=12').then(r=>r.json()).then(data=>{for(const p of data)folk.set(p.id,p);if(portraitID)renderFace(portraitID);if(field){const w=field.works[currentWork];if(w)text($('now-title'),nm(w[0])+' · '+w[1]);}}).catch(()=>{});

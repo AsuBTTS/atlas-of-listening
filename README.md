@@ -23,6 +23,13 @@
 
 GitHub 仓库用于接手开发，不会自动修改现有私人站点或对外发布。
 
+## v15 视觉更新
+
+- 新增 `dist/chrome.mjs`：开场页（按钮同时解锁移动端音频）、幕号计数、标题逐字入场、拍数指示、光标光斑。它只做装饰，播放、滚动与避让仍在 poster.mjs。
+- `dist/poster.css` 重写了界面外壳（顶栏 pill 控件与均衡器图标、底栏进度条、提示区、肖像标签、深色目录与侧栏曲目）；各幕版面变量沿用 v14。
+- `dist/fonts/`：自托管的 Noto Serif SC（700/900）与 Inter 子集，按站内用字裁剪，解决 Windows 宋体没有粗体的问题。**改动文案后若出现缺字，运行 `python tools/subset-fonts.py` 重新子集化**（字体为 SIL OFL 1.1，见 fonts/LICENSE.txt）。
+- 开场页每个浏览器会话只出现一次（sessionStorage `atlas-intro`）。
+
 ## 可选存档录音
 
 《第二匈牙利狂想曲》的全曲旧档不在当前站内播放队列；当前页面使用的尾声文件仍在 dist/music/ 中，可以直接播放。全曲录音按原字节分卷保存在 archive/liszt-rhapsody2/。若要恢复旧档文件，运行 `python restore-archive.py`；脚本会先校验 SHA-256 再写入原位置。
