@@ -1,7 +1,7 @@
-import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=23';
+import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=24';
 import {setupChrome} from './chrome.mjs?v=22';
 import {plate} from './plates.mjs?v=21';
-import {master,media,film} from './recordings.mjs?v=23';
+import {master,media,film} from './recordings.mjs?v=24';
 import {fitRelief} from './layout.mjs?v=12';
 import {createFloat} from './poster-space.mjs?v=22';
 import portraitManifest from './portrait-manifest.mjs?v=23';

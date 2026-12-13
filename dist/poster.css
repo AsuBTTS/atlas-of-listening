@@ -220,7 +220,7 @@ button,a{color:inherit;font:inherit}button{cursor:pointer}button:disabled{cursor
 
 #play-all,#recording-next{border:1px solid currentColor;background:transparent;color:#422532;padding:.4rem .7rem;margin-bottom:.65rem;font-size:.84rem;font-weight:650}
 
-#chorus-art{position:absolute;z-index:2;left:8%;top:35%;width:57%;height:44%;object-fit:contain;object-position:left center;pointer-events:none;opacity:1}
+#chorus-art{position:absolute;z-index:2;left:17%;top:35%;width:48%;height:44%;object-fit:contain;object-position:center;pointer-events:none;opacity:.68;mask-image:radial-gradient(ellipse 51% 60% at 50% 50%,#000 45%,rgba(0,0,0,.87) 68%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 51% 60% at 50% 50%,#000 45%,rgba(0,0,0,.87) 68%,transparent 100%)}
 .portrait[data-person="josquin"] img{object-fit:contain;object-position:center;clip-path:none}
 #poster[data-plate="lantern"]{--head-x:9%;--head-w:48%;--portrait-x:63%;--portrait-y:15%;--portrait-w:27%;--portrait-h:76%;--cut:polygon(7% 0,98% 4%,100% 97%,0 93%);--stamp-x:38%;--stamp-y:-18%}
 #poster[data-plate="bells"]{--head-x:39%;--head-w:57%;--portrait-x:8%;--portrait-y:11%;--portrait-w:25%;--portrait-h:83%;--cut:polygon(4% 4%,100% 0,95% 95%,0 100%);--cue-x:52%}
@@ -228,13 +228,13 @@ button,a{color:inherit;font:inherit}button{cursor:pointer}button:disabled{cursor
 #poster[data-plate="fans"]{--head-x:42%;--head-w:51%;--portrait-x:9%;--portrait-y:14%;--portrait-w:26%;--portrait-h:77%;--cue-x:43%;--cut:polygon(5% 0,100% 3%,89% 98%,0 91%)}
 #poster[data-plate="row"]{--head-x:8%;--head-w:76%;--portrait-x:66%;--portrait-y:17%;--portrait-w:24%;--portrait-h:72%;--cut:polygon(2% 4%,99% 0,100% 93%,7% 98%)}
 @media(max-width:760px){
- #chorus-art{left:2%;top:36%;width:62%;height:43%}
+ #chorus-art{left:11%;top:36%;width:52%;height:43%;opacity:.58}
  #poster[data-plate="choir"] .portrait{width:34%;right:3%}
  #poster:is([data-plate="bells"],[data-plate="fans"]) .portrait{left:7%;right:auto}
  #poster:is([data-plate="bells"],[data-plate="fans"]) .float{left:51%;width:46%;top:31%}
 }
 
-@media(min-width:761px){#chorus-art{top:32%;height:42%;left:9%}}
+@media(min-width:761px){#chorus-art{top:32%;height:42%}}
 
 /* ───────────── v15 · dialogs ───────────── */
 dialog{--surface:#141215;--text:#f2ece2;--muted:color-mix(in srgb,var(--text),transparent 42%);--rule:color-mix(in srgb,var(--text),transparent 88%);--hi:color-mix(in srgb,var(--accent),#fff 38%);border:0;padding:clamp(26px,4vw,48px) clamp(20px,4.4vw,56px) 36px;color:var(--text);background:radial-gradient(120% 70% at 100% 0%,color-mix(in srgb,var(--accent),transparent 74%),transparent 60%),var(--surface);max-width:min(700px,calc(100% - 24px));width:100%;max-height:88dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;box-shadow:0 40px 120px rgba(0,0,0,.45)}
