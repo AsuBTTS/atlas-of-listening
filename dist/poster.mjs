@@ -1,14 +1,14 @@
-import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=14';
+import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=16';
 import {setupChrome} from './chrome.mjs?v=15';
 import {plate} from './plates.mjs?v=12';
-import {master,media,film} from './recordings.mjs?v=14';
+import {master,media,film} from './recordings.mjs?v=16';
 import {fitRelief} from './layout.mjs?v=12';
 import {createFloat} from './poster-space.mjs?v=12';
 
-// Native audio drives the playlist; unsupported recordings remain separate references.
+// Native recordings and authorised embedded players share the main playlist.
 const panels=allPanels.map(panel=>{
- const works=panel.works.filter(w=>master(w[2]));
- const references=panel.works.filter(w=>!master(w[2]));
+ const works=panel.works.filter(w=>master(w[2])||film(w[2]));
+ const references=panel.works.filter(w=>!master(w[2])&&!film(w[2]));
  const workByBeat=panel.workByBeat?.map(index=>Math.max(0,works.indexOf(panel.works[index])));
  return {...panel,works,workByBeat,references};
 });
@@ -19,7 +19,7 @@ let folk = new Map([['schubert',{id:'schubert',name:'舒伯特',life:'1797–182
 let float;
 const chrome=setupChrome({poster:post,field:$('field'),sound:$('sound-play'),reduced:()=>!motion});
 let continuous=false, queueStage=-1, movieSequence=0, ytAPI=null, ytCurrent=null;
-const sound=media({audio:$('audio'),button:$('sound-play'),ended:()=>advanceTrack(),external:()=>{const w=field?.works[currentWork],movie=w&&film(w[2]);if(movie)openPerformance(w,movie);else openListening(false)},state(copy,mode){
+const sound=media({audio:$('audio'),button:$('sound-play'),ended:()=>advanceTrack(),external:()=>{const w=field?.works[currentWork],movie=w&&film(w[2]);if(movie){openPerformance(w,movie);return true;}if(!w||!hasClip(w))openListening(false);return false;},state(copy,mode){
  $('audio-status').textContent=copy;
  $('sound-play').textContent=({playing:'暂停音乐',ended:'重播音乐',external:'听录音',loading:'载入音乐…'})[mode]||'播放音乐';
 }});
@@ -71,10 +71,11 @@ function renderFace(id){
 }
 function choose(i,auto=true){
  const w=field?.works[i];if(!w)return;
+ if(currentWork!==i)closeFilm();
  currentWork=i;
  if(w[0]!=='chant')renderFace(w[0]);else renderFace(field.face);
  const m=hasClip(w);text($('now-title'),nm(w[0])+' · '+w[1]);sound.select(m,auto);
- if(!m&&film(w[2])){$('sound-play').textContent='打开录音';text($('audio-status'),'点一下，用站内播放器打开录音');}
+ if(!m&&film(w[2])){$('sound-play').textContent='播放录音';text($('audio-status'),'点一下，用站内播放器打开录音');}
  if($('listening').open)paintListening();
 }
 function paintListening(){
@@ -83,7 +84,7 @@ function paintListening(){
   const row=document.createElement('div');row.className='work';
   const chip=button('',()=>{
    choose(i,false);
-   if(hasClip(w)||film(w[2])){$('listening').close();if(film(w[2]))openPerformance(w,film(w[2]));}
+   if(hasClip(w)||film(w[2])){$('listening').close();if(!hasClip(w)&&film(w[2]))openPerformance(w,film(w[2]));}
    else $('work-list').querySelectorAll('button')[i]?.focus();
   });
   chip.setAttribute('aria-current',String(i===currentWork));
@@ -117,7 +118,7 @@ function setContinuous(on){
 function startTrack(i){
  const w=field.works[i];if(!w)return;
  choose(i,false);
- const movie=film(w[2]);if(movie)openPerformance(w,movie);
+ const movie=film(w[2]);if(!hasClip(w)&&movie)openPerformance(w,movie);
 }
 function closeFilm(){
  const d=$('performance');
@@ -154,13 +155,14 @@ function openPerformance(work,movie){
  $('performance-credit').replaceChildren(movie.performer+' · ',link('如果不能播放，在原站打开',movie.source));
  f.id='performance-embed-'+seq;f.title=work[1]+'的录音';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
  f.referrerPolicy='strict-origin-when-cross-origin';
- f.src='https://www.youtube-nocookie.com/embed/'+movie.id+'?autoplay=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(movie.start?'&start='+movie.start:'');
+ $('audio').pause();
+ f.src=movie.url||'https://www.youtube-nocookie.com/embed/'+movie.id+'?autoplay=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin)+(movie.start?'&start='+movie.start:'');
  f.setAttribute('allowfullscreen','');player.replaceChildren(f);if(!dialog.open)dialog.showModal();
- if(continuous)loadYouTube().then(YT=>{
+ if(continuous&&movie.id)loadYouTube().then(YT=>{
   if(seq!==movieSequence||!dialog.open)return;
   ytCurrent=new YT.Player(f,{events:{onStateChange:event=>{
    if(seq===movieSequence&&event.data===YT.PlayerState.ENDED)advanceTrack();
-  }}});
+  },onError:()=>{if(seq===movieSequence)$('performance-credit').prepend('播放器在当前网络或地区不可用。');}}});
  }).catch(()=>{});
 }
 $('performance').addEventListener('close',()=>{if(!$('performance').open&&$('performance-player').childElementCount){clearFilm();setContinuous(false);}});
