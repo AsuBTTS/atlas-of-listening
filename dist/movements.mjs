@@ -58,7 +58,7 @@ export const movements=[
   works:[['schoenberg','《升华之夜》Op. 4 · 开篇','schoenberg-night'],['schoenberg','《第二弦乐四重奏》· 第四乐章','schoenberg-quartet'],['schoenberg','《月迷彼埃罗》Op. 21','schoenberg-pierrot']]},
  {id:'bartok',era:5,period:'20 世纪上半叶 · 民间音乐与现代主义',title:'舞步有棱角',tag:'MODERN / FOLK RHYTHM',plate:'folk',mark:'✦',colors:['#dac099','#312727','#9d3026','#244945'],pose:[37,26,30,64],face:'bartok',workByBeat:[0,0],
   beats:[['把耳朵放回舞步','巴托克采集并记录民间旋律。《罗马尼亚民间舞曲》不是田野录音，是他取民间曲调重新写成的作品。','让短句一块块咬合'],['旋律还是那条，节奏不再平整','这段串起第二、第五和第六首。留意短小的动机怎样随着舞步和重音改换性格。','进入肖斯塔科维奇']],
-  works:[['bartok','《罗马尼亚民间舞曲》· 第 2、5、6 首','bartok-dances'],['bartok','《钢琴奏鸣曲》Sz. 80 · III. Allegro molto','bartok-sonata3'],['bartok','《弦乐、打击乐与钢片琴音乐》','bartok-strings']]},
+  works:[['bartok','《罗马尼亚民间舞曲》· 第 2、5、6 首','bartok-dances'],['bartok','《钢琴奏鸣曲》Sz. 80 · III. Allegro molto','bartok-sonata3'],['bartok','《弦乐、打击乐与钢片琴音乐》· 第一乐章','bartok-strings']]},
  {id:'shostakovich',era:5,period:'20 世纪中叶 · 苏联交响与室内乐',title:'胜利的重量',tag:'MODERN / DOUBLE VOICE',plate:'pressure',mark:'⊞',colors:['#36262a','#f3e3c5','#ffad8c','#a6b8c6'],pose:[54,28,43,59],face:'shostakovich',workByBeat:[0,0],
   beats:[['先听像胜利的开场','肖斯塔科维奇《第五交响曲》第四乐章。铜管与打击乐的重音，可以听成凯旋，也可以听出压力。','把巨响缩进四件弦乐器'],['从公共音响回到个人记号','《第八弦乐四重奏》里，反复出现的 D–E♭–C–B 是作曲家用德语音名拼成的署名。','进入达姆施塔特']],
   works:[['shostakovich','《第五交响曲》· 第四乐章','shosta5-finale'],['shostakovich','《第八弦乐四重奏》· 第一乐章','shosta8-largo'],['shostakovich','《第七交响曲“列宁格勒”》· 第一乐章','shosta7']]},
