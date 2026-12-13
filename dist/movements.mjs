@@ -1,8 +1,8 @@
 // Each plate has two deliberately distinct states. The art follows the listening cue, not an elapsed timer.
 export const eras=['中世纪','文艺复兴','巴洛克','古典主义','浪漫主义','现代','当代'];
 export const movements=[
- {id:'medieval',era:0,period:'约 800–1400',title:'一条声音',tag:'VOX / LINE',plate:'script',mark:'I',colors:['#dabb7d','#241a14','#8a241b','#355551'],pose:[66,8,36,67],face:'machaut',
-  beats:[['让一条声部进入','《末日经》用单线旋律带着人声一起走。','叠入另一条声部'],['线开始交错','听马肖《圣母弥撒》：几个声部各走各的方向，也会突然合拢。','进入文艺复兴']],
+ {id:'medieval',era:0,period:'约 800–1400',title:'一条声音',tag:'VOX / LINE',plate:'script',mark:'I',colors:['#dabb7d','#241a14','#8a241b','#355551'],pose:[66,8,36,67],face:'machaut',workByBeat:[0,1],
+  beats:[['线开始交错','先听马肖《圣母弥撒》的〈垂怜经〉：几个声部各走各的方向，也会突然合拢。','回到一条声部'],['让一条声部进入','再听《末日经》：这次只有一条旋律带着人声一起走。','进入文艺复兴']],
   works:[['machaut','《圣母弥撒》· I. 垂怜经（Kyrie）','machaut-kyrie'],['chant','圣咏《末日经》','medieval'] ]},
  {id:'renaissance',era:1,period:'约 1400–1600',title:'透视之歌',tag:'VOICE / PERSPECTIVE',plate:'arches',mark:'⟐',colors:['#e9cdb0','#47201a','#9e432b','#28594d'],pose:[33,32,38,56],face:'palestrina',workByBeat:[0,1],
   beats:[['听清合唱里不同的方向','帕莱斯特里纳《马切洛教皇弥撒》：听各声部怎样交替接续，再在句末合拢。','让另一个声部接话'],['同一个动机，错开进入','接着听若斯坎：声部像拱门下的回声，一个入口接着一个。','进入巴洛克']],
@@ -63,8 +63,8 @@ export const movements=[
   beats:[['先听像胜利的开场','肖斯塔科维奇《第五交响曲》第四乐章。铜管与打击乐的重音，可以听成凯旋，也可以听出压力。','把巨响缩进四件弦乐器'],['从公共音响回到个人记号','《第八弦乐四重奏》里，反复出现的 D–E♭–C–B 是作曲家用德语音名拼成的署名。','进入达姆施塔特']],
   works:[['shostakovich','《第五交响曲》· 第四乐章','shosta5-finale'],['shostakovich','《第八弦乐四重奏》· 第一乐章','shosta8-largo'],['shostakovich','《第七交响曲“列宁格勒”》· 第一乐章','shosta7']]},
  {id:'darmstadt',era:5,period:'战后 · 1946 起',title:'重写坐标',tag:'MODERN / DARMSTADT',plate:'matrix',mark:'+',colors:['#d7dfb9','#162924','#205d44','#9a3c29'],pose:[40,30,56,58],face:'boulez',
-  beats:[['把音高拆成独立坐标','站内先放一个自制示例：同一组音材料，把强弱和时值分别换序。《结构》原曲放在延伸资料。','让系统出现分岔'],['一个夏校，不是同一种音乐','对照诺诺的戏剧与政治表达、凯奇引入的机遇与不确定性。','去听梅西安的鸟']],
-  works:[['boulez','序列听辨：音高、时值与力度（自制示例）','serial-study'],['boulez','《结构》第一册 · Ia','boulez-structure'],['nono','《被中断的歌》· 第一段','nono-canto'],['cage','《变化的音乐》· 第一册','cage-changes'],['stockhausen','《青年之歌》','stockhausen-gesang'],['stockhausen','《钢琴曲 XI》','stockhausen-xi']]},
+  beats:[['把音高拆成独立坐标','听布列兹《结构》Ia 的双钢琴，不只音高，连时值与力度也各有组织。','让系统出现分岔'],['一个夏校，不是同一种音乐','对照诺诺的戏剧与政治表达、凯奇引入的机遇与不确定性。','去听梅西安的鸟']],
+  works:[['boulez','《结构》第一册 · Ia','boulez-structure'],['nono','《被中断的歌》· 第一段','nono-canto'],['cage','《变化的音乐》· 第一册','cage-changes'],['stockhausen','《青年之歌》','stockhausen-gesang'],['stockhausen','《钢琴曲 XI》','stockhausen-xi']]},
  {id:'messiaen',era:5,period:'1950 年代 · 色彩与自然',title:'鸟与湿地',tag:'MODERN / BIRDSONG',plate:'birds',mark:'∿',colors:['#eecc57','#172427','#3d3421','#ac3d2d'],pose:[27,22,34,66],face:'messiaen',
   beats:[['先听黑夜','《芦苇莺》在一片湿地里度过二十七小时；鸟并不是唯一的声音。','把湿地推向日出'],['把不同的时间放在同一个键盘','比较〈芦苇莺〉的日出和〈白腰杓鹬〉结尾的海雾。两处都在铺开风景，却让钟表走得不一样。','进入利盖蒂的音云']],
   works:[['messiaen','《鸟鸣集》〈芦苇莺〉','messiaen-warbler'],['messiaen','《鸟鸣集》〈白腰杓鹬〉','messiaen-curlew'],['messiaen','《图兰加利亚交响曲》· 引子','messiaen-turangalila']]},

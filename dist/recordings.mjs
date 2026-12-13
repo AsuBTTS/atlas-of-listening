@@ -2,12 +2,9 @@ const C='https://commons.wikimedia.org/wiki/File:';
 const cc='https://creativecommons.org/';
 const rights={pd:['公有领域',cc+'publicdomain/mark/1.0/'],zero:['CC0 1.0',cc+'publicdomain/zero/1.0/'],sa2:['CC BY-SA 2.0',cc+'licenses/by-sa/2.0/'],sa3:['CC BY-SA 3.0',cc+'licenses/by-sa/3.0/'],sa3de:['CC BY-SA 3.0 DE',cc+'licenses/by-sa/3.0/de/'],sa4:['CC BY-SA 4.0',cc+'licenses/by-sa/4.0/'],by3:['CC BY 3.0',cc+'licenses/by/3.0/'],by4:['CC BY 4.0',cc+'licenses/by/4.0/'],oal:['EFF 开放音频许可 v1','https://www.eff.org/eff-open-audio-license-v1.0']};
 const extraCredits={
- 'serial-study':['《声之纪》自制听辨示例（不是布列兹原曲）','#darmstadt','原创示例','#darmstadt'],
  'liszt-sonata':['Jean Dubé，钢琴 · 第 105 小节起，剪辑节选','https://imslp.org/wiki/Special:ReverseLookup/376100','CC BY-NC-SA 4.0',cc+'licenses/by-nc-sa/4.0/'],
- 'josquin-ave':['Jquesada123 · 按谱数字演奏','https://imslp.org/wiki/Special:ReverseLookup/883165','CC BY 3.0',cc+'licenses/by/3.0/'],
 };
 const masters={
- 'machaut-kyrie':['Tetraktys · 按谱数字演奏','Machaut_-_Missa_Notre_Dame_-_Kyrie.ogg','pd'],
  'bach-g-fugue':['Formanavt，管风琴','J.S.Bach_–_BWV_578.oga','pd'],
  'bach-g-coda':['Formanavt，管风琴（尾段节选）','J.S.Bach_–_BWV_578.oga','pd'],
  'liszt-rhapsody2-coda':['Martha Goldstein，钢琴（尾声节选）','Franz_Liszt_-_Second_Hungarian_Rhapsody.ogg','sa2'],
@@ -43,6 +40,10 @@ const court='https://www.court-circuit.fr/disque/les-espaces-acoustiques/';
 const bmc='https://info.bmc.hu';
 const lg=bmc+'/legacy/resources/mu/audiofiles/Ligeti/';
 const externalAudio={
+ "machaut-kyrie":["Oxford Camerata / Jeremy Summerly","https://music.apple.com/us/song/19640077","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e4/60/d5/e460d5ef-2b2d-41ce-f341-b07a5b7e82ab/mzaf_7429943763591641134.plus.aac.p.m4a","Apple Music 官方试听 · 节选"],
+ "josquin-ave":["The Tallis Scholars / Peter Phillips","https://music.apple.com/us/song/128832989","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/20/c5/24/20c524e5-4b58-77f8-4049-6d1d83b2399d/mzaf_3697336679606111880.plus.aac.p.m4a","Apple Music 官方试听 · 节选"],
+ "stockhausen-gesang":["施托克豪森原作 · 电子音乐","https://music.apple.com/us/song/666520628","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2b/50/64/2b506418-8bc1-67d1-bc83-d257cae30c5b/mzaf_10373871693291913246.plus.aac.p.m4a","Apple Music 官方试听 · 节选"],
+ "beethoven9-choral":["维也纳爱乐乐团、伯明翰市立交响合唱团 / Simon Rattle","https://music.apple.com/us/song/986458740","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/16/7e/66167ef3-2ab4-d151-b0f7-d0e4020bf0ef/mzaf_3769366660236896991.plus.aac.p.m4a","Apple Music 官方试听 · 节选"],
  'wagner-tristan':['Marek Janowski / 柏林广播交响乐团','https://www.pentatonemusic.com/product/richard-wagner-tristan-und-isolde/','5186404/track-1.mp3','PENTATONE 官方试听'],
  'bartok-sonata3':['Andreas Bach，钢琴','https://haensslerprofil.de/shop/soloinstr-ohne-orchester/complete-bartok-piano/','https://real1.phononet.de/pmedien/016/240/403f8560550ddc3ed0fa551b4dd5ecd2.mp3','Hänssler Profil 官方试听'],
  'gesualdo-moro':['MIT Chamber Chorus','https://commons.wikimedia.org/wiki/File:Gesualdo-moro_lasso_al_mio_duolo.ogg','https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Gesualdo-moro_lasso_al_mio_duolo.ogg/Gesualdo-moro_lasso_al_mio_duolo.ogg.mp3','CC BY-SA 2.0'],
@@ -107,6 +108,7 @@ const videos={
  'ligeti-clocks':['Frankfurt Radio Symphony / Alain Altinoglu（2023 年现场）','yS2ci3ovd24',2689],
 };
 const bandcamp={
+ 'stockhausen-gesang':['Other Minds / OTR · 电子原作','https://otrj.bandcamp.com/album/studie-i-studie-ii-gesang-der-juenglinge',1448958537],
  'beethoven9-choral':['伦敦交响乐团 · 官方录音','https://londonsymphonyorchestra.bandcamp.com/track/symphony-no-9-in-d-minor-op-125-choral-iv-presto-allegro-assai-choral-finale-o-freunde-nicht-diese-t-ne',1290563726],
  'riley-inc':['Bang on a Can All-Stars · 官方录音','https://bangonacan.bandcamp.com/album/terry-riley-in-c',4036789522],
  'boulez-structure':['Other Minds / OTR · 巴登-巴登录音','https://otrj.bandcamp.com/album/structures-the-complete-baden-baden-recordings',57137942],

@@ -1,7 +1,7 @@
-import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=16';
+import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=17';
 import {setupChrome} from './chrome.mjs?v=15';
 import {plate} from './plates.mjs?v=12';
-import {master,media,film} from './recordings.mjs?v=16';
+import {master,media,film} from './recordings.mjs?v=17';
 import {fitRelief} from './layout.mjs?v=12';
 import {createFloat} from './poster-space.mjs?v=12';
 
@@ -103,7 +103,11 @@ function paintListening(){
   if(source){const item=document.createElement('li');item.append(link(nm(w[0])+' · '+w[1],source));list.append(item);}
  }
  const w=field.works[currentWork], clip=w&&hasClip(w), credit=$('audio-credit');credit.replaceChildren();
- if(clip)credit.append(clip.performer+(clip.remote?' · ':' · 音频转码，部分为节选 · '),link(clip.license,clip.terms));
+ if(clip){
+  credit.append(clip.performer+(clip.remote?' · ':' · 音频转码，部分为节选 · '),link(clip.license,clip.terms));
+  const alt=film(w[2]);
+  if(alt)credit.append(' · ',button('站内备选录音',()=>{$('listening').close();openPerformance(w,alt);}));
+ }
  else if(w&&film(w[2]))credit.append(film(w[2]).performer+' · ',link('原始演出',film(w[2]).source));
  else credit.textContent='这首没有站内录音。可以打开曲目右侧的来源。';
  const face=$('portrait-credit'), f=folk.get(portraitID);face.replaceChildren();
