@@ -39,6 +39,7 @@ test('the revised Classical, Beethoven and Mahler playlists are exact',()=>{
  assert.deepEqual(keys('romantic-late'),['mahler2-coda','mahler9-first']);
  assert.deepEqual(keys('rachmaninoff'),['rach2-first','sibelius5-climax']);
  assert.ok(keys('shostakovich').includes('prokofiev2-storm'));
+ assert.deepEqual(keys('wagner'),['wagner-ride','wagner-liebestod']);
  assert.deepEqual(keys('messiaen'),['messiaen-warbler','messiaen-turangalila','takemitsu-flock']);
  assert.deepEqual(keys('spectral'),['grisey-partiels','murail-gondwana']);
 });

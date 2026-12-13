@@ -56,7 +56,7 @@ const externalAudio={
  "josquin-ave":["The Tallis Scholars / Peter Phillips","https://music.apple.com/us/song/128832989","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/20/c5/24/20c524e5-4b58-77f8-4049-6d1d83b2399d/mzaf_3697336679606111880.plus.aac.p.m4a","Apple Music 官方试听 · 节选"],
  "stockhausen-gesang":["施托克豪森原作 · 电子音乐","https://music.apple.com/us/song/666520628","https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2b/50/64/2b506418-8bc1-67d1-bc83-d257cae30c5b/mzaf_10373871693291913246.plus.aac.p.m4a","Apple Music 官方试听 · 节选"],
  "beethoven9-choral":["爱乐乐团与合唱团 / Benjamin Zander","https://www.benjaminzander.org/library/beethoven-symphony-no-9-3/","https://www.benjaminzander.org/uploads/2020/07/Beethoven%20-%20Symphony%20no.%209%20-%20LPO%20Commercial%20Recording.mp3#t=2801.18","指挥官网完整录音 · 从终乐章器乐赋格起播"],
- 'wagner-tristan':['Marek Janowski / 柏林广播交响乐团','https://www.pentatonemusic.com/product/richard-wagner-tristan-und-isolde/','5186404/track-1.mp3','PENTATONE 官方试听'],
+ 'wagner-liebestod':['Nina Stemme、柏林广播交响乐团 / Marek Janowski','https://www.pentatonemusic.com/product/richard-wagner-tristan-und-isolde/','5186404/track-21.mp3','PENTATONE 官方试听 · 第三幕〈爱之死〉'],
  'bartok-sonata3':['Andreas Bach，钢琴','https://haensslerprofil.de/shop/soloinstr-ohne-orchester/complete-bartok-piano/','https://real1.phononet.de/pmedien/016/240/403f8560550ddc3ed0fa551b4dd5ecd2.mp3','Hänssler Profil 官方试听'],
  'gesualdo-moro':['MIT Chamber Chorus','https://commons.wikimedia.org/wiki/File:Gesualdo-moro_lasso_al_mio_duolo.ogg','https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e3/Gesualdo-moro_lasso_al_mio_duolo.ogg/Gesualdo-moro_lasso_al_mio_duolo.ogg.mp3','CC BY-SA 2.0'],
 
@@ -86,7 +86,7 @@ const externalAudio={
  'haydn-surprise':['Christopher Hogwood / 古乐学会乐团','https://music.apple.com/us/song/1452165714','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d2/46/f7/d246f794-573e-61a0-4435-73b815cc3385/mzaf_12642562065271324018.plus.aac.ep.m4a','Apple Music 官方试听 · 节选'],
  'strauss-zarathustra':['Vladimir Jurowski / 柏林广播交响乐团','also-sprach-zarathustra','5187121/PTC5187121_01_01_044k_2ch_60sec.mp3#t=14.84','PENTATONE 官方试听 · 小号第一声'],
  'bruckner8-finale':['Marek Janowski / 瑞士罗曼德管弦乐团','anton-bruckner-symphony-no-8-in-c-minor','5186371/track-4.mp3','PENTATONE 官方试听 · 终乐章开头'],
- 'mahler9-first':['捷克爱乐乐团 / Semyon Bychkov','gustav-mahler-symphonies-1-9','5187490/PTC5187490_11_01_044k_2ch_60sec.mp3#t=10.54','PENTATONE 官方试听 · 从开篇竖琴起奏'],
+ 'mahler9-first':['捷克爱乐乐团 / Semyon Bychkov','gustav-mahler-symphonies-1-9','5187490/PTC5187490_11_01_044k_2ch_60sec.mp3#t=10.58','PENTATONE 官方试听 · 从开篇竖琴起奏'],
  jupiter:['Bruno Walter / 纽约爱乐乐团 · 终乐章再现部','https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_Symphony_No._41_4th_Movement_(Jupiter),_K.551.ogg','https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Wolfgang_Amadeus_Mozart_-_Symphony_No._41_4th_Movement_%28Jupiter%29%2C_K.551.ogg/Wolfgang_Amadeus_Mozart_-_Symphony_No._41_4th_Movement_%28Jupiter%29%2C_K.551.ogg.mp3#t=192.45','CC BY-SA 3.0 · 自 3:12 起'],
  'beethoven7-finale':['NDR Radiophilharmonie / Andrew Manze（PENTATONE，2020 发行）','beethoven-symphonies-5-7','5186814/track-9.mp3'],
  classical:['NDR Radiophilharmonie / Andrew Manze（PENTATONE，2020 发行）','beethoven-symphonies-5-7','5186814/track-1.mp3'],
@@ -157,12 +157,23 @@ export function media(box){
  let number=0,choice=null,ready='',cue=0,blocked=false,manualPause=false;
  const player=box.audio;
  function set(label,mode){box.state(label,mode);box.button.dataset.state=mode;}
+ const atCue=()=>cue===0||(player.readyState>=1&&!player.seeking&&player.currentTime>=cue-.025);
+ function seekCue(){
+  if(cue>0&&player.readyState>=1&&!player.seeking&&player.currentTime<cue-.025
+     &&(!Number.isFinite(player.duration)||cue<player.duration))player.currentTime=cue;
+ }
+ function releaseCue(){
+  if(!ready)return;
+  player.muted=!atCue();
+  if(!player.muted&&!player.paused&&player.readyState>=2&&box.button.dataset.state==='loading')set('正在播放','playing');
+ }
  function play(){
   if(!ready)return;
-  blocked=false;player.muted=false;player.volume=1;
+  blocked=false;player.volume=1;
   if(player.ended&&cue>0)player.currentTime=cue;
+  seekCue();player.muted=!atCue();
   const hit=number;
-  player.play().then(()=>{if(hit===number&&!player.paused)set('正在播放','playing')}).catch(e=>{
+  player.play().then(()=>{if(hit===number&&!player.paused&&atCue())set('正在播放','playing')}).catch(e=>{
    if(hit!==number||e.name==='AbortError')return;
    if(e.name==='NotAllowedError'){blocked=true;set('点一次播放即可继续听','blocked');}
    else set('此录音暂时无法播放，可在曲目里打开来源','error');
@@ -173,6 +184,7 @@ export function media(box){
   if(!track){player.removeAttribute('src');player.load();set('点「播放」打开站内录音','external');return;}
   ready=track.url;
   cue=Number(ready.match(/#t=(\d+(?:\.\d+)?)/)?.[1]??0);
+  player.muted=cue>0;
   set(manualPause&&auto?'已暂停':'录音载入中…',manualPause&&auto?'paused':'loading');
   if(player.getAttribute('src')===ready)player.load();
   else player.src=ready;
@@ -191,9 +203,11 @@ export function media(box){
   manualPause=true;blocked=false;player.pause();
   if(choice)set('已暂停','paused');
  }
- player.addEventListener('loadedmetadata',()=>{
-  if(cue>0&&player.currentTime<cue-.25&&(!Number.isFinite(player.duration)||cue<player.duration))player.currentTime=cue;
- });
+ // Some browsers start the media request before honoring a fragment. Keep that pre-roll silent.
+ player.addEventListener('loadedmetadata',()=>{seekCue();releaseCue();});
+ player.addEventListener('seeking',()=>{if(ready&&cue>0)player.muted=true;});
+ player.addEventListener('seeked',()=>{seekCue();releaseCue();});
+ player.addEventListener('playing',()=>{seekCue();releaseCue();});
  player.addEventListener('ended',()=>{set('这段已播完','ended');box.ended?.();});
  player.addEventListener('error',()=>{if(player.getAttribute('src')&&player.error)set('录音暂时无法播放，点「重试播放」再试一次','error');});
  box.button.addEventListener('click',()=>{
