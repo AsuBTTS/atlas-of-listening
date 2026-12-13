@@ -1,12 +1,12 @@
-import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=25';
+import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=26';
 import {setupChrome} from './chrome.mjs?v=22';
 import {plate} from './plates.mjs?v=21';
-import {master,media,film} from './recordings.mjs?v=25';
+import {master,media,film} from './recordings.mjs?v=26';
 import {fitRelief} from './layout.mjs?v=12';
 import {createFloat} from './poster-space.mjs?v=22';
-import portraitManifest from './portrait-manifest.mjs?v=23';
+import portraitManifest from './portrait-manifest.mjs?v=26';
 import {listeningTimeline,trackDestination} from './listening-nav.mjs?v=22';
-import {listeningNote} from './listen-notes.mjs?v=23';
+import {listeningNote} from './listen-notes.mjs?v=26';
 import {createStageWarmup} from './warmup.mjs?v=22';
 
 // Native recordings and authorised embedded players share the main playlist.
@@ -62,10 +62,10 @@ function link(label,url){const a=document.createElement('a');a.href=url;a.target
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}
 function hasClip(w){return master(w[2]);}
 function website(w){return typeof w[2]==='string'&&w[2].startsWith('https:')?w[2]:null;}
-const face=$('face'), faceName=$('face-name'), progressNode=post.querySelector('.dock .progress');
+const face=$('face'), faceName=$('face-name'), faceAttribution=$('face-attribution'), progressNode=post.querySelector('.dock .progress');
 const portraitPath=id=>{
  const p=folk.get(id);
- return p?'portraits/'+id+'.'+(p.format==='svg'?'svg':'webp')+'?v='+(p.cacheVersion??12):null;
+ return p?(p.asset||'portraits/'+id+'.'+(p.format==='svg'?'svg':'webp')+'?v='+(p.cacheVersion??12)):null;
 };
 const workFace=(p,w)=>w&&w[0]!=='chant'?w[0]:p.face;
 const warmup=createStageWarmup({
@@ -81,6 +81,8 @@ function renderFace(id){
  // Disconnect the old image before changing the caption or chapter.
  face.querySelector('img')?.remove();
  face.hidden=!p;
+ faceAttribution.hidden=!p?.inlineCredit;
+ text(faceAttribution,p?.inlineCredit?p.artist:'');
  if(!p){delete face.dataset.person;delete face.dataset.format;delete face.dataset.state;return;}
  face.dataset.person=id;face.dataset.format=p.format==='svg'?'svg':'webp';
  face.dataset.state='loading';

@@ -25,7 +25,7 @@ test('back crosses to the previous chapter’s last track; all counts come from 
  assert.equal(back.kind,'chapter');assert.equal(back.stage,idx('classical'));assert.equal(back.work,1);
  assert.equal(trackDestination(timeline,0,-1),null);
  assert.equal(ordinal(1),'一');assert.equal(ordinal(4),'四');assert.equal(ordinal(12),'十二');
- for(const id of ['bruckner','strauss']){
+ for(const id of ['strauss']){
   const stage=idx(id), i=timeline.offsets[stage];
   assert.equal(timeline.events[i].work,0);assert.equal(trackDestination(timeline,i,1).kind,'chapter');
  }
@@ -41,5 +41,9 @@ test('the revised Classical, Beethoven and Mahler playlists are exact',()=>{
  assert.ok(keys('shostakovich').includes('prokofiev2-storm'));
  assert.deepEqual(keys('wagner'),['wagner-ride','wagner-liebestod']);
  assert.deepEqual(keys('messiaen'),['messiaen-warbler','messiaen-turangalila','takemitsu-flock']);
+ assert.deepEqual(keys('ligeti'),['ligeti-clocks','ligeti-devils-staircase']);
+ assert.deepEqual(keys('bruckner'),['bruckner8-finale','saintsaens3-organ']);
+ assert.deepEqual(keys('scriabin'),['scriabin-ecstasy']);
+ assert.equal(movements.flatMap(p=>p.works).filter(w=>w[0]==='scriabin').length,1);
  assert.deepEqual(keys('spectral'),['grisey-partiels','murail-gondwana']);
 });

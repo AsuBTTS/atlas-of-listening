@@ -360,11 +360,21 @@
     "id": "takemitsu",
     "name": "武满彻",
     "life": "1930–1996",
-    "tag": "现代主义／音色",
-    "artist": "声之纪",
-    "format": "svg",
-    "illustration": "原创矢量肖像",
-    "license": "站内原创插画",
-    "source": "https://www.wisemusicclassical.com/features/2025/11/takemitsu-at-100/"
+    "tag": "Schott 作曲家图集原照",
+    "artist": "© Schott Japan",
+    "license": "Schott 图集 · 编辑用途",
+    "source": "https://schottmusiclondon.com/person/index/index/urlkey/toru-takemitsu#person_gallery",
+    "terms": "https://www.schott-music.com/en/help",
+    "asset": "https://schott-production.s3.eu-central-1.amazonaws.com/public_content/contributor/18799/gallery/Takemitsu3.jpg",
+    "inlineCredit": true
+  },
+  {
+    "id": "saintsaens",
+    "name": "圣桑",
+    "life": "1835–1921",
+    "tag": "1880 年肖像",
+    "artist": "Eugène Pirou",
+    "license": "公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_by_Eug%C3%A8ne_Pirou,_1880_-_Original.jpg"
   }
 ]

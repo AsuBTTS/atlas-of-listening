@@ -68,6 +68,7 @@ const externalAudio={
  'ravel-dawn':['Orchestre symphonique de Montréal / Rafael Payare（PENTATONE）','ravel-daphnis-et-chloe-stravinsky-le-sacre-du-printemps','5187665/PTC5187665_01_11_044k_2ch_60sec.mp3'],
  'schoenberg-night':['Orchestre symphonique de Montréal / Rafael Payare（PENTATONE）','schoenberg-pelleas-und-melisande-verklarte-nacht','5187218/PTC5187218_01_13_044k_2ch_60sec.mp3'],
  'reich-eighteen':['Steve Reich and Musicians（Nonesuch）','https://www.nonesuch.com/albums/music-18-musicians','https://d2cstorage-a.akamaihd.net/nonesuch/music/603497092260/603497092260_01_30sec.mp3'],
+ 'ligeti-devils-staircase':['Pierre-Laurent Aimard，钢琴','https://music.apple.com/us/song/263084936','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/f2/36/13f236ae-6f04-3a38-2035-f885a807abc5/mzaf_4084369811624881967.plus.aac.ep.m4a','Sony Classical 官方试听 · 节选'],
  'ligeti-clocks':['布达佩斯音乐中心档案试听',bmc+'/en/compositions/1112887729-clocks-and-clouds',lg+'clock_and_clouds/clock_and_clouds_1min.mp3','音乐中心试听'],
  'ligeti-atmos':['布达佩斯音乐中心档案试听',bmc+'/en/compositions/1112887721-atmosph232res',lg+'atmospheres/atmospheres_1min.mp3','音乐中心试听'],
  'ligeti-poeme':['布达佩斯音乐中心档案试听',bmc+'/en/compositions/1112887806-po232me-symphonique',lg+'poeme_symphonique/poeme_symphonique_1min.mp3','音乐中心试听'],
@@ -85,6 +86,7 @@ const externalAudio={
  'prokofiev2-storm':['Yefim Bronfman、纽约爱乐乐团 / Alan Gilbert','https://music.apple.com/us/song/362686909','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/35/2c/1c/352c1c0e-c882-494c-d889-e645df575e33/mzaf_4583762536320774943.plus.aac.ep.m4a','Apple Music 官方试听 · 终乐章开头'],
  'haydn-surprise':['Christopher Hogwood / 古乐学会乐团','https://music.apple.com/us/song/1452165714','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d2/46/f7/d246f794-573e-61a0-4435-73b815cc3385/mzaf_12642562065271324018.plus.aac.ep.m4a','Apple Music 官方试听 · 节选'],
  'strauss-zarathustra':['Vladimir Jurowski / 柏林广播交响乐团','also-sprach-zarathustra','5187121/PTC5187121_01_01_044k_2ch_60sec.mp3#t=14.84','PENTATONE 官方试听 · 小号第一声'],
+ 'saintsaens3-organ':['Christopher Jacobson、瑞士罗曼德管弦乐团 / 山田和树','saint-saens-poulenc-widor-works-for-organ-and-orchestra','5186638/track-4.mp3#t=0.39','PENTATONE 官方试听 · 从终章管风琴和弦起'],
  'bruckner8-finale':['Marek Janowski / 瑞士罗曼德管弦乐团','anton-bruckner-symphony-no-8-in-c-minor','5186371/track-4.mp3','PENTATONE 官方试听 · 终乐章开头'],
  'mahler9-first':['捷克爱乐乐团 / Semyon Bychkov','gustav-mahler-symphonies-1-9','5187490/PTC5187490_11_01_044k_2ch_60sec.mp3#t=10.58','PENTATONE 官方试听 · 从开篇竖琴起奏'],
  jupiter:['Bruno Walter / 纽约爱乐乐团 · 终乐章再现部','https://commons.wikimedia.org/wiki/File:Wolfgang_Amadeus_Mozart_-_Symphony_No._41_4th_Movement_(Jupiter),_K.551.ogg','https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Wolfgang_Amadeus_Mozart_-_Symphony_No._41_4th_Movement_%28Jupiter%29%2C_K.551.ogg/Wolfgang_Amadeus_Mozart_-_Symphony_No._41_4th_Movement_%28Jupiter%29%2C_K.551.ogg.mp3#t=192.45','CC BY-SA 3.0 · 自 3:12 起'],
@@ -99,6 +101,7 @@ const externalAudio={
  'grisey-periodes':['Ensemble Court-Circuit / Pierre-André Valade',court,'https://www.court-circuit.fr/wp-content/uploads/2018/04/G.-Grisey-Les-Espaces-Acoustiques-p%C3%A9riode-pour-7-musiciens.mp3','乐团官方音频'],
 };
 const videos={
+ 'ligeti-devils-staircase':['Pierre-Laurent Aimard 官方演出','uoLam2O3gtY',0],
  'stockhausen-gesang':['施托克豪森 · 厂牌授权录音（The Orchard）','o0TIJ7d7lYY',0],
 
  'machaut-kyrie':['Oxford Camerata / Jeremy Summerly','RGVFOBI4UQ0',0],

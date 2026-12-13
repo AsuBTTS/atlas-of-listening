@@ -365,3 +365,10 @@ dialog a{color:var(--hi);text-decoration:none;border-bottom:1px solid color-mix(
  #poster:is([data-chapter="bruckner"],[data-chapter="strauss"]) .portrait{left:54%;right:auto;width:40%}
  #poster:is([data-chapter="bruckner"],[data-chapter="strauss"]) .float{left:5%;top:30%;width:48%;height:42%}
 }
+
+/* The publisher's Takemitsu gallery photograph is shown in full, unretouched. */
+.field .portrait[data-person="takemitsu"]{filter:none}
+.field .portrait[data-person="takemitsu"] img{object-fit:contain;object-position:center;clip-path:none;filter:none}
+#face-attribution{position:absolute;right:0;bottom:1%;z-index:1;padding:3px 6px;color:var(--paper);background:var(--ink-color);font:500 .62rem/1.2 var(--sans);white-space:nowrap}
+.field .portrait[data-person="takemitsu"] #face-name{bottom:26px}
+@media(max-width:760px){.field .portrait[data-person="takemitsu"] #face-name{bottom:auto}}
