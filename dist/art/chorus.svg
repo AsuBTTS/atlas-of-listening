@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 590 363" role="img"><title>贝多芬第九交响曲：众生</title><desc>十三位合唱者的纯黑侧面剪影。</desc><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#643037" stop-opacity="0"/><stop offset="1" stop-color="#643037" stop-opacity=".37"/></linearGradient><clipPath id="floor"><path d="M0 0H590V360H0Z"/></clipPath></defs><path fill="url(#wash)" d="M14 134 559 44 575 357 24 357Z"/><g fill="none" stroke="#9e6545" stroke-opacity=".55" stroke-width="1.6"><path d="M8 163Q282-124 581 161M11 183Q296-83 580 182M11 202Q280-33 581 199"/><path d="M28 106 518 71M49 90 554 55M207 39 529 15"/></g>
+
+<defs>
+<path id="cut1" d="M-76 104V92Q-66 62-29 59L-20 44Q0 59 15 45L28 61Q66 68 78 105Z"/>
+<path id="cut2" d="M-25 12Q-34-8-22-33Q-12-49 7-44Q25-39 26-21L27-9 38 3 29 6 32 16 27 21 30 28Q28 38 8 39L3 56-25 57-21 29Z"/>
+<path id="cut3" d="M-24 17Q-44-16-27-40Q-8-67 18-49Q31-46 28-23Q18-35 0-34Q-13-28-15-4L-14 13Z"/>
+<path id="cut4" d="M-21 14Q-31-8-25-30Q-17-52 7-46Q28-42 30-20L28-12 44-2 36 6 40 13 34 19 39 27Q35 41 11 40L9 59-23 58-20 31Z"/>
+<path id="cut5" d="M-25 22Q-40-8-23-35Q-13-54 4-53Q16-53 27-44Q36-37 31-24Q23-36 7-37Q-13-31-14-15L-14 4Z"/>
+<path id="cut6" d="M-17 18Q-31-5-24-31Q-18-53 5-52Q22-50 27-34L29-16 40-4 32 2 36 12 29 16 34 26Q33 40 10 36L7 55-20 55-17 37Z"/>
+<path id="cut7" d="M-24 17Q-34-8-28-29Q-23-55 0-56Q29-58 27-33Q10-45-4-36Q-18-34-13-9Z"/>
+<path id="cut8" d="M-20 14Q-28-10-22-35Q-14-50 5-48Q26-43 25-25L31-10 42 0 34 5 39 13 33 18 36 25Q30 38 11 34L7 58-21 55-18 33Z"/>
+<path id="cut9" d="M-22 19Q-35-14-25-35Q-28-46-16-50Q-11-61 4-55Q16-61 23-51Q37-50 29-34Q17-36 9-42Q-4-38-15-29L-13-4Z"/>
+<path id="cut10" d="M-17 25Q-32 7-25-27Q-18-44 3-47Q23-49 27-25L28-14 36-5 28 3 32 12 26 16 31 25Q27 39 8 35L6 57-19 54-16 37Z"/>
+<path id="cut11" d="M-24 25Q-38 5-29-29Q-24-47-9-50Q12-60 24-46Q31-41 29-30L15-39Q-7-42-16-21L-16 11Z"/>
+<g id="s0" transform="translate(60 159) scale(0.7 0.7)"><use xlink:href="#cut1"/><use xlink:href="#cut2"/><use xlink:href="#cut3"/></g>
+<g id="s1" transform="translate(154 157) scale(0.89 0.89)"><use xlink:href="#cut1"/><use xlink:href="#cut4"/><use xlink:href="#cut5"/></g>
+<g id="s2" transform="translate(255 142) scale(-0.8 0.8)"><use xlink:href="#cut1"/><use xlink:href="#cut6"/><use xlink:href="#cut7"/></g>
+<g id="s3" transform="translate(335 157) scale(1.03 1.03)"><use xlink:href="#cut1"/><use xlink:href="#cut8"/><use xlink:href="#cut9"/></g>
+<g id="s4" transform="translate(441 151) scale(-0.85 0.85)"><use xlink:href="#cut1"/><use xlink:href="#cut10"/><use xlink:href="#cut11"/></g>
+<g id="s5" transform="translate(525 161) scale(-0.68 0.68)"><use xlink:href="#cut1"/><use xlink:href="#cut2"/><use xlink:href="#cut3"/></g>
+<g id="s6" transform="translate(79 239) scale(1.03 1.03)"><use xlink:href="#cut1"/><use xlink:href="#cut6"/><use xlink:href="#cut7"/></g>
+<g id="s7" transform="translate(188 225) scale(1.19 1.19)"><use xlink:href="#cut1"/><use xlink:href="#cut8"/><use xlink:href="#cut9"/></g>
+<g id="s8" transform="translate(315 237) scale(-1.24 1.24)"><use xlink:href="#cut1"/><use xlink:href="#cut10"/><use xlink:href="#cut11"/></g>
+<g id="s9" transform="translate(419 229) scale(-1.08 1.08)"><use xlink:href="#cut1"/><use xlink:href="#cut4"/><use xlink:href="#cut5"/></g>
+<g id="s10" transform="translate(519 244) scale(-0.94 0.94)"><use xlink:href="#cut1"/><use xlink:href="#cut6"/><use xlink:href="#cut7"/></g>
+<g id="s11" transform="translate(235 287) scale(1.35 1.35)"><use xlink:href="#cut1"/><use xlink:href="#cut2"/><use xlink:href="#cut3"/></g>
+<g id="s12" transform="translate(368 294) scale(-1.39 1.39)"><use xlink:href="#cut1"/><use xlink:href="#cut8"/><use xlink:href="#cut9"/></g>
+<mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s1" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s2" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m3" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s3" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m4" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s4" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m5" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s5" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m6" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s6" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m7" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s7" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m8" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s8" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m9" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s9" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m10" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s10" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m11" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s11" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+<mask id="m12" maskUnits="userSpaceOnUse" x="0" y="0" width="590" height="360"><path fill="#fff" d="M0 0H590V360H0Z"/><use xlink:href="#s12" fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round"/></mask>
+</defs>
+<g clip-path="url(#floor)" fill="#000"><g mask="url(#m12)">
+<g mask="url(#m11)">
+<g mask="url(#m10)">
+<g mask="url(#m9)">
+<g mask="url(#m8)">
+<g mask="url(#m7)">
+<g mask="url(#m6)">
+<g mask="url(#m5)">
+<g mask="url(#m4)">
+<g mask="url(#m3)">
+<g mask="url(#m2)">
+<g mask="url(#m1)">
+<use xlink:href="#s0"/>
+</g><use xlink:href="#s1"/>
+</g><use xlink:href="#s2"/>
+</g><use xlink:href="#s3"/>
+</g><use xlink:href="#s4"/>
+</g><use xlink:href="#s5"/>
+</g><use xlink:href="#s6"/>
+</g><use xlink:href="#s7"/>
+</g><use xlink:href="#s8"/>
+</g><use xlink:href="#s9"/>
+</g><use xlink:href="#s10"/>
+</g><use xlink:href="#s11"/>
+</g><use xlink:href="#s12"/></g>
+<g fill="#d4a658"><circle cx="44" cy="56" r="4"/><circle cx="539" cy="103" r="4"/><circle cx="350" cy="34" r="3"/><path d="M99 38v21h-3V38zm11-4h16v2h-16zM474 43v26h-3V43z"/></g></svg>
