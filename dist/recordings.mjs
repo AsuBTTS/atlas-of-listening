@@ -85,7 +85,8 @@ const externalAudio={
  'sibelius5-climax':['波士顿爱乐乐团 / Benjamin Zander','https://www.benjaminzander.org/library/sibelius-symphony-no-5/','https://www.benjaminzander.org/uploads/2020/09/Sibelius-Symphony-no.-5-BPO-Live.mp3#t=1872','指挥官网现场录音 · 31:12 切入终章高潮'],
  'prokofiev2-storm':['Yefim Bronfman、纽约爱乐乐团 / Alan Gilbert','https://music.apple.com/us/song/362686909','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/35/2c/1c/352c1c0e-c882-494c-d889-e645df575e33/mzaf_4583762536320774943.plus.aac.ep.m4a','Apple Music 官方试听 · 终乐章开头'],
  'haydn-surprise':['Christopher Hogwood / 古乐学会乐团','https://music.apple.com/us/song/1452165714','https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d2/46/f7/d246f794-573e-61a0-4435-73b815cc3385/mzaf_12642562065271324018.plus.aac.ep.m4a','Apple Music 官方试听 · 节选'],
- 'strauss-zarathustra':['Vladimir Jurowski / 柏林广播交响乐团','also-sprach-zarathustra','5187121/PTC5187121_01_01_044k_2ch_60sec.mp3#t=14.84','PENTATONE 官方试听 · 小号第一声'],
+ 'elgar-nimrod':['DuPage Symphony Orchestra / Barbara Schubert（2012）','https://archive.org/details/dso20121118','https://archive.org/download/dso20121118/dso20121118-020-elgar-enigma-variations-IX-nimrod-adagio.mp3','CC BY-NC 3.0 US · 现场演奏','https://creativecommons.org/licenses/by-nc/3.0/us/'],
+ 'strauss-zarathustra':['芝加哥大学交响乐团 / Barbara Schubert（2000）','https://archive.org/details/uso20000527','https://ks15.imslp.org/files/imglnks/usimg/e/e8/IMSLP83001-PMLP12187-uso20000527-01-strauss-zarathustra-partI_vbr.mp3#t=26.66,110.35','CC BY-NC-ND 3.0 US · 从第一声小号听到序奏收束','https://creativecommons.org/licenses/by-nc-nd/3.0/us/'],
  'saintsaens3-organ':['Christopher Jacobson、瑞士罗曼德管弦乐团 / 山田和树','saint-saens-poulenc-widor-works-for-organ-and-orchestra','5186638/track-4.mp3#t=0.39','PENTATONE 官方试听 · 从终章管风琴和弦起'],
  'bruckner8-finale':['Marek Janowski / 瑞士罗曼德管弦乐团','anton-bruckner-symphony-no-8-in-c-minor','5186371/track-4.mp3','PENTATONE 官方试听 · 终乐章开头'],
  'mahler9-first':['捷克爱乐乐团 / Semyon Bychkov','gustav-mahler-symphonies-1-9','5187490/PTC5187490_11_01_044k_2ch_60sec.mp3#t=10.58','PENTATONE 官方试听 · 从开篇竖琴起奏'],
@@ -147,17 +148,17 @@ export function film(key){
 export function master(key){
  if(extraCredits[key]){const [performer,source,license,terms]=extraCredits[key];return {performer,source,license,terms,url:'music/'+key+'.mp3?v=12'};}
  if(externalAudio[key]){
-  const [performer,rawSource,rawURL,kind='厂牌原始试听']=externalAudio[key];
+  const [performer,rawSource,rawURL,kind='厂牌原始试听',rawTerms]=externalAudio[key];
   const source=rawSource.startsWith('https:')?rawSource:P+'product/'+rawSource+'/';
   const url=rawURL.startsWith('https:')?rawURL:P+'wp-content/uploads/samples/'+rawURL;
-  return {performer,source,url,license:kind,terms:kind.startsWith('CC BY-SA 3.0')?rights.sa3[1]:kind==='CC BY-SA 2.0'?rights.sa2[1]:source,remote:true};
+  return {performer,source,url,license:kind,terms:rawTerms||(kind.startsWith('CC BY-SA 3.0')?rights.sa3[1]:kind==='CC BY-SA 2.0'?rights.sa2[1]:source),remote:true};
  }
  const m=masters[key];
  if(!m)return null;
  const [performer,filename,k]=m,[license,terms]=rights[k];return {performer,source:C+encodeURIComponent(filename),license,terms,url:'music/'+key+'.mp3?v=12'};
 }
 export function media(box){
- let number=0,choice=null,ready='',cue=0,blocked=false,manualPause=false;
+ let number=0,choice=null,ready='',cue=0,cueEnd=0,segmentFinished=false,blocked=false,manualPause=false;
  const player=box.audio;
  function set(label,mode){box.state(label,mode);box.button.dataset.state=mode;}
  const atCue=()=>cue===0||(player.readyState>=1&&!player.seeking&&player.currentTime>=cue-.025);
@@ -173,7 +174,8 @@ export function media(box){
  function play(){
   if(!ready)return;
   blocked=false;player.volume=1;
-  if(player.ended&&cue>0)player.currentTime=cue;
+  if((player.ended||segmentFinished)&&(cue>0||cueEnd>0))player.currentTime=cue;
+  segmentFinished=false;
   seekCue();player.muted=!atCue();
   const hit=number;
   player.play().then(()=>{if(hit===number&&!player.paused&&atCue())set('正在播放','playing')}).catch(e=>{
@@ -183,10 +185,11 @@ export function media(box){
   });
  }
  function select(track,auto=true){
-  number++;choice=track;blocked=false;ready='';cue=0;player.pause();
+  number++;choice=track;blocked=false;ready='';cue=0;cueEnd=0;segmentFinished=false;player.pause();
   if(!track){player.removeAttribute('src');player.load();set('点「播放」打开站内录音','external');return;}
   ready=track.url;
-  cue=Number(ready.match(/#t=(\d+(?:\.\d+)?)/)?.[1]??0);
+  const fragment=ready.match(/#t=(\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?))?/);
+  cue=Number(fragment?.[1]??0);cueEnd=Number(fragment?.[2]??0);
   player.muted=cue>0;
   set(manualPause&&auto?'已暂停':'录音载入中…',manualPause&&auto?'paused':'loading');
   if(player.getAttribute('src')===ready)player.load();
@@ -211,7 +214,18 @@ export function media(box){
  player.addEventListener('seeking',()=>{if(ready&&cue>0)player.muted=true;});
  player.addEventListener('seeked',()=>{seekCue();releaseCue();});
  player.addEventListener('playing',()=>{seekCue();releaseCue();});
- player.addEventListener('ended',()=>{set('这段已播完','ended');box.ended?.();});
+ function finish(){
+  if(segmentFinished||!ready)return;
+  segmentFinished=true;set('这段已播完','ended');box.ended?.();
+ }
+ function endFragment(){
+  if(cueEnd>cue&&!manualPause&&player.readyState>=1&&player.currentTime>=cueEnd-.04){
+   if(!player.paused)player.pause();finish();
+  }
+ }
+ player.addEventListener('timeupdate',endFragment);
+ player.addEventListener('pause',endFragment);
+ player.addEventListener('ended',finish);
  player.addEventListener('error',()=>{if(player.getAttribute('src')&&player.error)set('录音暂时无法播放，点「重试播放」再试一次','error');});
  box.button.addEventListener('click',()=>{
   if(!player.paused&&!player.ended){quiet();return;}

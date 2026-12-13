@@ -377,5 +377,14 @@ export default [
     "artist": "Eugène Pirou",
     "license": "公有领域",
     "source": "https://commons.wikimedia.org/wiki/File:Camille_Saint-Sa%C3%ABns_by_Eug%C3%A8ne_Pirou,_1880_-_Original.jpg"
+  },
+  {
+    "id": "elgar",
+    "name": "埃尔加",
+    "life": "1857–1934",
+    "tag": "约 1903 年肖像",
+    "artist": "Charles Frederick Grindrod",
+    "license": "公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:Edward_Elgar,_ca._1903,_by_Charles_Frederick_Grindrod.jpg"
   }
 ];

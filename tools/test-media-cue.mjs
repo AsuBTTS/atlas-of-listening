@@ -29,3 +29,14 @@ test('an audio fragment is silent until the requested seek lands',async ()=>{
  await Promise.resolve();
  assert.equal(button.dataset.state,'playing');
 });
+
+test('a timed end stops the current piece once and replay returns to the start cue',async ()=>{
+ globalThis.document=new EventTarget();
+ const audio=new FixtureAudio(),button=Object.assign(new EventTarget(),{dataset:{}});
+ let ended=0;const player=media({audio,button,state(){},ended(){ended++;}});
+ player.select({url:'https://example.com/tone-poem.mp3#t=12,80'});
+ audio.readyState=2;audio.duration=180;
+ audio.time=80;audio.dispatchEvent(new Event('pause'));audio.dispatchEvent(new Event('timeupdate'));
+ assert.equal(ended,1);assert.equal(button.dataset.state,'ended');
+ player.start();assert.equal(audio.currentTime,12);
+});
