@@ -1,4 +1,5 @@
 import * as T from './vendor/three.module.js';
+import {idle} from './warmup.mjs?v=20';
 const PI=Math.PI, tau=PI*2;
 const vec=(x,y,z=0)=>new T.Vector3(x,y,z);
 const pseudo=i=>{const t=Math.sin(i*318.123+1.11)*43758.5453;return t-Math.floor(t)};
@@ -158,25 +159,116 @@ function sculpture(k,g,accent,second){
 }
 export function createFloat(host){
  const r=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
- r.setClearColor(0,0);r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=T.SRGBColorSpace;host.append(r.domElement);
+ const canvas=r.domElement;
+ r.setClearColor(0,0);r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=T.SRGBColorSpace;
+ canvas.style.visibility='hidden';host.append(canvas);
  const cam=new T.PerspectiveCamera(31,1,.1,40);cam.position.set(0,0,9.35);
- let scene,group,anim,raf=0,userPaused=false,progress=0,target=0,clock=0,lx=0,ly=0;
- function render(){if(!scene)return;group.rotation.set(-.125+ly*.074, -.22+lx*.16+progress*.29, -.11+progress*.22);group.position.y=.06+.11*Math.sin(clock*.82);anim(progress,clock);r.render(scene,cam);}
- function loop(){raf=0;clock+=.016;progress+=(target-progress)*.075;render();if(!userPaused&&!document.hidden)raf=requestAnimationFrame(loop)}
- function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(9.35,8.85/cam.aspect);cam.updateProjectionMatrix();render();}
- function show(m,force=false){
-  if(scene)scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});
-  scene=new T.Scene();const key=new T.DirectionalLight('#fff0d8',3.4);key.position.set(1.7,5,6);const rim=new T.DirectionalLight('#bddefe',2.05);rim.position.set(-3,-1,-4);scene.add(key,rim,new T.HemisphereLight('#f1d7ba','#555f78',2.03));
-  group=new T.Group();scene.add(group);anim=sculpture(m.plate,group,m.colors[2],m.colors[3]);resize();
-  if(!userPaused&&!force)r.domElement.animate([{opacity:.15,transform:'translateY(9px) scale(.98)'},{opacity:1,transform:'none'}],{duration:680,easing:'cubic-bezier(.23,.69,.19,1)'});
-  host.dataset.renderer='three-float';host.dataset.plate=m.plate;
+ const scene=new T.Scene(),key=new T.DirectionalLight('#fff0d8',3.4),rim=new T.DirectionalLight('#bddefe',2.05);
+ key.position.set(1.7,5,6);rim.position.set(-3,-1,-4);
+ scene.add(key,rim,new T.HemisphereLight('#f1d7ba','#555f78',2.03));
+
+ const cache=new Map(), pending=new Map();
+ let keep=new Set(), wanted=null, active=null, force=false, transition=null;
+ let raf=0,job=false,compiling=false,lost=false,userPaused=false,progress=0,target=0,clock=0,lastTime=0,lx=0,ly=0;
+ let width=0,height=0,pixelRatio=0,needsReveal=false;
+ function dispose(group){
+  const materials=new Set();
+  group.traverse(o=>{o.geometry?.dispose();if(o.material)materials.add(o.material);});
+  materials.forEach(m=>m.dispose());
  }
- function input(p){target=p;if(userPaused){progress=p;render();}}
- function pause(p){userPaused=p;if(raf){cancelAnimationFrame(raf);raf=0;}if(!p&&!document.hidden)raf=requestAnimationFrame(loop);else{progress=target;render()}}
+ function retain(ids){
+  keep=ids;
+  for(const id of pending.keys())if(!ids.has(id)&&id!==wanted?.id)pending.delete(id);
+  for(const [id,item] of cache)
+   if(!ids.has(id)&&item!==active&&id!==wanted?.id&&!item.compiling){dispose(item.group);cache.delete(id);}
+ }
+ function queueBuild(){
+  if(job||compiling||lost||!pending.size)return;
+  job=true;
+  idle(()=>{
+   job=false;
+   if(lost||compiling)return;
+   const panel=pending.get(wanted?.id)||pending.values().next().value;if(!panel)return;
+   pending.delete(panel.id);
+   const group=new T.Group();
+   const item={group,anim:sculpture(panel.plate,group,panel.colors[2],panel.colors[3]),compiling:true};
+   cache.set(panel.id,item);compiling=true;
+   const done=()=>{
+    item.compiling=false;compiling=false;
+    if(!lost&&wanted?.id===panel.id)activate(item);
+    retain(keep);queueBuild();
+   };
+   try{r.compileAsync(group,cam,scene).then(done,done);}catch{done();}
+  });
+ }
+ function prepare(panel){
+  if(lost||cache.has(panel.id)||pending.has(panel.id))return;
+  pending.set(panel.id,panel);queueBuild();
+ }
+ function queueRender(){if(!raf&&!document.hidden&&!lost)raf=requestAnimationFrame(loop);}
+ function activate(item){
+  active?.group.removeFromParent();
+  active=item;scene.add(item.group);
+  needsReveal=true;queueRender();
+ }
+ function show(panel,skipMotion=false){
+  wanted=panel;force=skipMotion;needsReveal=false;
+  transition?.cancel();
+  canvas.style.visibility='hidden';
+  host.dataset.renderer='svg-fallback';host.dataset.plate=panel.plate;
+  if(lost)return;
+  const item=cache.get(panel.id);
+  if(item&&!item.compiling)activate(item);
+  else{
+   active?.group.removeFromParent();active=null;prepare(panel);
+  }
+ }
+ function loop(now){
+  raf=0;
+  if(!active||lost||document.hidden)return;
+  if(host.dataset.tight==='true'){lastTime=0;return;}
+  const elapsed=lastTime?Math.min(40,now-lastTime):16.7;lastTime=now;
+  if(userPaused)progress=target;
+  else {clock+=elapsed*.001;progress+=(target-progress)*(1-Math.pow(.925,elapsed/16.67));}
+  const {group,anim}=active;
+  group.rotation.set(-.125+ly*.074, -.22+lx*.16+progress*.29, -.11+progress*.22);
+  group.position.y=.06+.11*Math.sin(clock*.82);
+  anim(progress,clock);r.render(scene,cam);
+  if(needsReveal){
+   needsReveal=false;canvas.style.visibility='';host.dataset.renderer='three-float';
+   if(!userPaused&&!force)transition=canvas.animate([{opacity:.15,transform:'translateY(9px) scale(.98)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.23,.69,.19,1)'});
+  }
+  if(!userPaused)queueRender();
+ }
+ function resize(){
+  const w=host.clientWidth,h=host.clientHeight,dpr=Math.min(devicePixelRatio,1.5);
+  if(!w||!h)return;
+  if(w!==width||h!==height||dpr!==pixelRatio){
+   width=w;height=h;
+   if(dpr!==pixelRatio){pixelRatio=dpr;r.setPixelRatio(dpr);}
+   r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=Math.max(9.35,8.85/cam.aspect);cam.updateProjectionMatrix();
+  }
+  if(active)queueRender();
+ }
+ function input(p){target=p;if(userPaused&&active)queueRender();}
+ function pause(p){
+  userPaused=p;lastTime=0;
+  if(raf){cancelAnimationFrame(raf);raf=0;}
+  if(p)transition?.cancel();
+  if(active)queueRender();
+ }
  new ResizeObserver(resize).observe(host);
- host.parentElement.addEventListener('pointermove',e=>{if(userPaused||e.pointerType==='touch')return;const b=host.getBoundingClientRect();lx=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1));ly=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1));});
+ // A layout can unmask the sculpture without changing its box size.
+ new MutationObserver(()=>{if(active&&host.dataset.tight!=='true')queueRender();}).observe(host,{attributes:true,attributeFilter:['data-tight']});
+ host.parentElement.addEventListener('pointermove',e=>{
+  if(userPaused||e.pointerType==='touch')return;
+  const b=host.getBoundingClientRect();if(!b.width||!b.height)return;
+  lx=Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1));ly=Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1));
+ },{passive:true});
  host.parentElement.addEventListener('pointerleave',()=>{lx=0;ly=0});
  document.addEventListener('visibilitychange',()=>pause(userPaused));
- r.domElement.addEventListener('webglcontextlost',()=>{pause(true);host.dataset.renderer='fallback';});
- return {show,input,pause};
+ canvas.addEventListener('webglcontextlost',()=>{
+  lost=true;canvas.style.visibility='hidden';host.dataset.renderer='svg-fallback';pause(userPaused);
+ });
+ return {show,input,pause,prepare,retain};
 }

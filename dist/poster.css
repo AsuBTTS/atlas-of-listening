@@ -354,3 +354,6 @@ dialog a{color:var(--hi);text-decoration:none;border-bottom:1px solid color-mix(
  .field .portrait span{white-space:nowrap;font-size:.7rem;padding:5px 8px 5px 7px}.field .portrait span::after{display:none}
  .cue::before{inset:-14px -20px -6px -20px}
 }
+
+/* Reserve the portrait's layout during a cold jump, without flashing the previous image. */
+.portrait[data-state="loading"]{visibility:hidden}

@@ -1,9 +1,11 @@
 import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=19';
-import {setupChrome} from './chrome.mjs?v=15';
+import {setupChrome} from './chrome.mjs?v=20';
 import {plate} from './plates.mjs?v=12';
 import {master,media,film} from './recordings.mjs?v=19';
 import {fitRelief} from './layout.mjs?v=12';
-import {createFloat} from './poster-space.mjs?v=12';
+import {createFloat} from './poster-space.mjs?v=20';
+import portraitManifest from './portrait-manifest.mjs?v=20';
+import {createStageWarmup} from './warmup.mjs?v=20';
 
 // Native recordings and authorised embedded players share the main playlist.
 const panels=allPanels.map(panel=>{
@@ -15,7 +17,7 @@ const panels=allPanels.map(panel=>{
 const $=id=>document.getElementById(id), post=$('poster'), ink=$('ink'), controls=$('spacer');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let motion=!reduced.matches, stage=-1, beat=-1, step=1, field=null, currentWork=-1, portraitID='', frame=0, tickMark=-1;
-let folk = new Map([['schubert',{id:'schubert',name:'舒伯特',life:'1797–1828',artist:'Josef Kupelwieser',license:'公有领域',source:'https://commons.wikimedia.org/wiki/File:1821_Drawing_of_Franz_Schubert_by_Josef_Kupelwieser.jpg'}]]);
+const folk=new Map(portraitManifest.map(p=>[p.id,p]));
 let float;
 const chrome=setupChrome({poster:post,field:$('field'),sound:$('sound-play'),reduced:()=>!motion});
 let continuous=false, queueStage=-1, movieSequence=0, ytAPI=null, ytCurrent=null;
@@ -60,20 +62,48 @@ function link(label,url){const a=document.createElement('a');a.href=url;a.target
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}
 function hasClip(w){return master(w[2]);}
 function website(w){return typeof w[2]==='string'&&w[2].startsWith('https:')?w[2]:null;}
+const face=$('face'), faceName=$('face-name'), progressNode=post.querySelector('.dock .progress');
+const portraitPath=id=>{
+ const p=folk.get(id);
+ return p?'portraits/'+id+'.'+(p.format==='svg'?'svg':'webp')+'?v=12':null;
+};
+const workFace=(p,w)=>w&&w[0]!=='chant'?w[0]:p.face;
+const faceForBeat=(p,j)=>workFace(p,p.works[p.workByBeat?.[j]??0]);
+const warmup=createStageWarmup({
+ panels,faceForBeat,portraitPath,
+ art(p){const svg=document.createElementNS(ink.namespaceURI,'svg');svg.innerHTML=plate(p.plate);return svg;},
+ warm3D:p=>float?.prepare(p),retain3D:ids=>float?.retain(ids),
+});
+let faceSequence=0, faceMotion;
 function renderFace(id){
- portraitID=id;const p=folk.get(id);$('face').hidden=!p;queueLayout();
- if(!p)return;
- const format=p.format==='svg'?'svg':'webp', path='portraits/'+id+'.'+format+'?v=12';
- $('face').dataset.person=id;$('face').dataset.format=format;
- if($('face-image').getAttribute('src')!==path){$('face-image').src=path;if(motion)$('face').animate([{clipPath:'inset(100% 0 0 0)',transform:'translateY(18px)'},{clipPath:'inset(0 0 0 0)',transform:'none'}],{duration:820,easing:'cubic-bezier(.2,.8,.2,1)'});}
- $('face').setAttribute('aria-label','查看'+p.name+'的肖像和曲目');
- text($('face-name'),p.name+' · '+p.life);
+ if(portraitID===id&&face.dataset.state)return;
+ portraitID=id;const p=folk.get(id), seq=++faceSequence;
+ faceMotion?.cancel();
+ // Disconnect the old image before changing the caption or chapter.
+ face.querySelector('img')?.remove();
+ face.hidden=!p;
+ if(!p){delete face.dataset.person;delete face.dataset.format;delete face.dataset.state;return;}
+ face.dataset.person=id;face.dataset.format=p.format==='svg'?'svg':'webp';
+ face.dataset.state='loading';
+ face.setAttribute('aria-label','查看'+p.name+'的肖像和曲目');
+ text(faceName,p.name+' · '+p.life);
+ const entry=warmup.portrait(id,true);
+ const commit=img=>{
+  if(seq!==faceSequence)return;
+  if(!img){face.hidden=true;delete face.dataset.state;queueLayout();return;}
+  face.prepend(img);
+  face.dataset.state='ready';
+  if(motion)faceMotion=img.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+ };
+ if(entry?.ready)commit(entry.img);
+ else entry?.promise.then(commit);
 }
 function choose(i,auto=true){
  const w=field?.works[i];if(!w)return;
  if(currentWork!==i)closeFilm();
  currentWork=i;
- if(w[0]!=='chant')renderFace(w[0]);else renderFace(field.face);
+ renderFace(workFace(field,w));
+ warmup.window(stage,beat,portraitID);
  const m=hasClip(w);text($('now-title'),nm(w[0])+' · '+w[1]);sound.select(m,auto);
  if(!m&&film(w[2])){$('sound-play').textContent='播放录音';text($('audio-status'),'点一下，用站内播放器打开录音');}
  if($('listening').open)paintListening();
@@ -201,7 +231,7 @@ function renderStage(i){
  for(const [key,val] of Object.entries({paper:bg,'ink-color':fg,accent,second}))document.documentElement.style.setProperty('--'+key,val);
  chrome.stage(i,panels.length,field,eras[field.era],motion);
  text($('stamp'),field.mark);text($('code'),field.tag);text($('period'),field.id==='coda'?field.period:eras[field.era]+' · '+field.period);chrome.title($('title'),field.title);
- ink.innerHTML=plate(field.plate);
+ ink.replaceChildren(...warmup.art(field).cloneNode(true).childNodes);
  if(motion)chrome.enter();
  for(const [j,b] of Array.from($('rail').children).entries())b.setAttribute('aria-current',String(j===field.era));
  float?.show(field,!motion);queueLayout();
@@ -215,16 +245,19 @@ function renderBeat(j,ix){
  post.dataset.beat=String(j);chrome.beat(j,field.beats.length,motion);
  const follow=field.workByBeat?.[j];
  const prior=field.workByBeat?.[j===0?1:0];
- if(currentWork<0||(!continuous&&follow!==undefined&&follow!==prior&&follow!==currentWork))choose(follow??0);
+ if(!field.works.length){renderFace(field.face);warmup.window(stage,beat,portraitID);}
+ else if(currentWork<0||(!continuous&&follow!==undefined&&follow!==prior&&follow!==currentWork))choose(follow??0);
 }
+let lastFlow='';
 function readScroll(){
  frame=0;const u=clamp(window.scrollY/step,0,events.length-1);
  const ix=clamp(Math.floor(u+.32),0,events.length-1);const [i,j]=events[ix];
  if(i!==stage){renderStage(i);beat=-1;}
  if(beat!==j)renderBeat(j,ix);
  const amount=motion?clamp((u-i*2+.16)*.88,.04,1):j;
- post.style.setProperty('--flow',amount.toFixed(3));float?.input(amount);
- tickMark=ix;post.dataset.step=String(ix);post.style.setProperty('--progress',(events.length>1?ix/(events.length-1):1).toFixed(4));
+ const flow=amount.toFixed(3);
+ if(flow!==lastFlow){lastFlow=flow;ink.style.setProperty('--flow',flow);relief.style.setProperty('--flow',flow);float?.input(amount);}
+ if(tickMark!==ix){tickMark=ix;post.dataset.step=String(ix);progressNode.style.setProperty('--progress',(events.length>1?ix/(events.length-1):1).toFixed(4));}
 }
 function queue(){if(!frame)frame=requestAnimationFrame(readScroll)}
 window.addEventListener('scroll',queue,{passive:true});
@@ -255,5 +288,4 @@ panels.forEach((p,i)=>{
  title.textContent=p.title;period.textContent=eras[p.era]+' · '+p.period;n.append(no,title,period);n.style.setProperty('--c',p.colors[2]);$('chapter-list').append(n);
 });
 $('index-open').onclick=()=>$('index').showModal();
-fetch('portraits.json?v=12').then(r=>r.json()).then(data=>{for(const p of data)folk.set(p.id,p);if(portraitID)renderFace(portraitID);if(field){const w=field.works[currentWork];if(w)text($('now-title'),nm(w[0])+' · '+w[1]);}}).catch(()=>{});
 size();

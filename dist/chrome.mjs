@@ -7,6 +7,9 @@ const ease='cubic-bezier(.2,.8,.2,1)';
 export function setupChrome({poster,field,sound,reduced}){
  const meta=document.querySelector('meta[name="theme-color"]');
  let lastStage=-1;
+ let stageAnimations=[], cueAnimations=[];
+ const play=(into,node,frames,opts)=>{if(node)into.push(node.animate(frames,opts));};
+ const stop=list=>{for(const a of list)a.cancel();list.length=0;};
 
  // Pointer light: a soft highlight that follows the cursor across the plate.
  let raf=0,mx=.62,my=.3;
@@ -17,14 +20,15 @@ export function setupChrome({poster,field,sound,reduced}){
  },{passive:true});
 
  function stage(i,total,panel,era,motion){
+  stop(stageAnimations);
   $('num').textContent=pad(i+1);
   $('count-now').textContent=pad(i+1);$('count-all').textContent=pad(total);
   $('edge-era').textContent=era+' — '+panel.tag;
   meta?.setAttribute('content',panel.colors[0]);
   for(const [j,b] of Array.from(document.querySelectorAll('#chapter-list button')).entries())b.setAttribute('aria-current',String(j===i));
   if(motion&&lastStage!==-1&&lastStage!==i){
-   $('stamp').animate([{opacity:0,transform:'rotate(var(--stamp-angle,-13deg)) scale(.86)'},{opacity:1,transform:'rotate(var(--stamp-angle,-13deg)) scale(1)'}],{duration:1100,easing:ease});
-   poster.querySelector('.dock .progress')?.animate([{filter:'brightness(1.6)'},{filter:'none'}],{duration:700});
+   play(stageAnimations,$('stamp'),[{opacity:0,transform:'rotate(var(--stamp-angle,-13deg)) scale(.86)'},{opacity:1,transform:'rotate(var(--stamp-angle,-13deg)) scale(1)'}],{duration:1100,easing:ease});
+   play(stageAnimations,poster.querySelector('.dock .progress'),[{filter:'brightness(1.6)'},{filter:'none'}],{duration:700});
   }
   lastStage=i;
  }
@@ -38,19 +42,20 @@ export function setupChrome({poster,field,sound,reduced}){
 
  function enter(){
   const chars=$('title').querySelectorAll('.ch');
-  chars.forEach((c,k)=>c.animate([{transform:'translateY(.62em) rotate(4deg)',opacity:0,filter:'blur(6px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:760,delay:80+k*55,easing:ease,fill:'backwards'}));
-  for(const [k,el] of [$('num').parentElement,$('period')].entries())el.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:620,delay:k*70,easing:ease,fill:'backwards'});
-  $('head').querySelector('.rule').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,delay:120,easing:ease,fill:'backwards'});
+  chars.forEach((c,k)=>play(stageAnimations,c,[{transform:'translateY(.62em) rotate(4deg)',opacity:0},{transform:'none',opacity:1}],{duration:760,delay:80+k*55,easing:ease,fill:'backwards'}));
+  for(const [k,el] of [$('num').parentElement,$('period')].entries())play(stageAnimations,el,[{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:620,delay:k*70,easing:ease,fill:'backwards'});
+  play(stageAnimations,$('head').querySelector('.rule'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,delay:120,easing:ease,fill:'backwards'});
  }
 
  function beat(j,total,motion){
+  stop(cueAnimations);
   const box=$('beat-ix');box.replaceChildren();
   const dots=document.createElement('span');dots.className='dots';
   for(let k=0;k<total;k++){const d=document.createElement('i');if(k===j)d.className='on';dots.append(d);}
   const label=document.createElement('span');label.textContent='第 '+(j+1)+' 拍';
   const of=document.createElement('span');of.className='of';of.textContent='共 '+total+' 拍';
   box.append(dots,label,of);
-  if(motion)for(const [k,el] of [$('cue-title'),$('cue-copy')].entries())el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:560,delay:k*60,easing:ease,fill:'backwards'});
+  if(motion)for(const [k,el] of [$('cue-title'),$('cue-copy')].entries())play(cueAnimations,el,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:560,delay:k*60,easing:ease,fill:'backwards'});
  }
 
  // Opening screen. Its button is a real user gesture, so it also unlocks audio on phones.
