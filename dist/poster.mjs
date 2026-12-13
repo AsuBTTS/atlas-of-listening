@@ -1,12 +1,12 @@
-import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=22';
+import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=23';
 import {setupChrome} from './chrome.mjs?v=22';
 import {plate} from './plates.mjs?v=21';
-import {master,media,film} from './recordings.mjs?v=22';
+import {master,media,film} from './recordings.mjs?v=23';
 import {fitRelief} from './layout.mjs?v=12';
 import {createFloat} from './poster-space.mjs?v=22';
-import portraitManifest from './portrait-manifest.mjs?v=21';
+import portraitManifest from './portrait-manifest.mjs?v=23';
 import {listeningTimeline,trackDestination} from './listening-nav.mjs?v=22';
-import {listeningNote} from './listen-notes.mjs?v=22';
+import {listeningNote} from './listen-notes.mjs?v=23';
 import {createStageWarmup} from './warmup.mjs?v=22';
 
 // Native recordings and authorised embedded players share the main playlist.
@@ -65,7 +65,7 @@ function website(w){return typeof w[2]==='string'&&w[2].startsWith('https:')?w[2
 const face=$('face'), faceName=$('face-name'), progressNode=post.querySelector('.dock .progress');
 const portraitPath=id=>{
  const p=folk.get(id);
- return p?'portraits/'+id+'.'+(p.format==='svg'?'svg':'webp')+'?v=12':null;
+ return p?'portraits/'+id+'.'+(p.format==='svg'?'svg':'webp')+'?v='+(p.cacheVersion??12):null;
 };
 const workFace=(p,w)=>w&&w[0]!=='chant'?w[0]:p.face;
 const warmup=createStageWarmup({
@@ -101,6 +101,8 @@ function selectTrack(i,explicitPlay=false){
  const w=field?.works[i];if(!w)return;
  if(currentWork!==i)closeFilm();
  currentWork=i;
+ const chorus=w[2]==='beethoven9-choral';
+ if($('chorus-art').hidden===chorus){$('chorus-art').hidden=!chorus;queueLayout();}
  renderFace(workFace(field,w));
  warmup.window(stage,portraitID,currentWork);
  const m=hasClip(w);text($('now-title'),nm(w[0])+' · '+w[1]);sound.select(m,!explicitPlay);
@@ -142,11 +144,12 @@ function paintListening(){
   credit.append(clip.performer+(clip.remote?' · ':' · 音频转码，部分为节选 · '),link(clip.license,clip.terms));
   const alt=film(w[2]);
   if(alt)credit.append(' · ',button('站内备选录音',()=>{$('listening').close();openPerformance(w,alt);}));
+  if(w[2]==='beethoven9-choral')credit.append(' · ',link('滕斯泰特版 · 伦敦爱乐唱片', 'https://lpo.org.uk/recording/beethoven-symphony-no-9/'));
  }
  else if(w&&film(w[2]))credit.append(film(w[2]).performer+' · ',link('原始演出',film(w[2]).source));
  else credit.textContent='这首没有站内录音。可以打开曲目右侧的来源。';
  const face=$('portrait-credit'), f=folk.get(portraitID);face.replaceChildren();
- if(f){face.append('肖像：'+f.name+' · '+f.artist+(f.format==='svg'?'（据原照重新构图、绘制为 SVG）':'')+' · ');if(f.terms)face.append(link(f.license,f.terms),' · ');face.append(link(f.terms?'原始资料':f.license+' · 资料来源',f.source));}
+ if(f){face.append('肖像：'+f.name+' · '+f.artist+(f.illustration?'（'+f.illustration+'）':f.format==='svg'?'（据原照重新构图、绘制为 SVG）':'')+' · ');if(f.terms)face.append(link(f.license,f.terms),' · ');face.append(link(f.terms?'原始资料':f.license+' · 资料来源',f.source));}
 }
 function setContinuous(on){
  continuous=on;queueStage=on?stage:-1;
@@ -229,7 +232,6 @@ for(const dlg of document.querySelectorAll('dialog')){
 function renderStage(i){
  if(stage!==i){if(continuous)setContinuous(false);closeFilm();}
  stage=i;field=panels[i];const [bg,fg,accent,second]=field.colors;
- $('chorus-art').hidden=field.id!=='beethoven-choral';
  post.dataset.plate=field.plate;post.dataset.era=String(field.era);post.dataset.chapter=field.id;
  for(const [key,val] of Object.entries({paper:bg,'ink-color':fg,accent,second,fx:field.pose[0]+'%',fy:field.pose[1]+'%',fw:field.pose[2]+'%',fh:field.pose[3]+'%'}))post.style.setProperty('--'+key,val);
  for(const [key,val] of Object.entries({paper:bg,'ink-color':fg,accent,second}))document.documentElement.style.setProperty('--'+key,val);

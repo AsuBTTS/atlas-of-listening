@@ -55,7 +55,7 @@ export default [
     "id": "haydn",
     "name": "海顿",
     "life": "1732–1809",
-    "tag": "古典主义／四重奏",
+    "tag": "古典主义／交响曲",
     "artist": "Thomas Hardy",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Haydn_portrait_by_Thomas_Hardy_(small).jpg",
@@ -115,11 +115,12 @@ export default [
     "id": "scriabin",
     "name": "斯克里亚宾",
     "life": "1872–1915",
-    "tag": "神秘主义与狂喜",
-    "artist": "Louis Velfert",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Alexander_Scriabin%27s_portrait.jpeg",
-    "terms": ""
+    "tag": "1914 年照片",
+    "artist": "摄影者不详（1914）",
+    "license": "公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:Scriabin_frontal_photo_1914.jpg",
+    "terms": "",
+    "cacheVersion": 23
   },
   {
     "id": "schoenberg",
@@ -337,5 +338,34 @@ export default [
     "artist": "Friedrich Hertel / Atelier Hertel",
     "license": "公有领域",
     "source": "https://commons.wikimedia.org/wiki/File:Richard_Strauss_1894.jpg"
+  },
+  {
+    "id": "sibelius",
+    "name": "西贝柳斯",
+    "life": "1865–1957",
+    "tag": "1913 年肖像",
+    "artist": "Daniel Nyblin",
+    "license": "公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean_Sibelius,_1913.jpg"
+  },
+  {
+    "id": "prokofiev",
+    "name": "普罗科菲耶夫",
+    "life": "1891–1953",
+    "tag": "1918 年肖像",
+    "artist": "Bain News Service / 美国国会图书馆",
+    "license": "公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:Sergei_Prokofiev_by_Bain_News_Service.jpg"
+  },
+  {
+    "id": "takemitsu",
+    "name": "武满彻",
+    "life": "1930–1996",
+    "tag": "现代主义／音色",
+    "artist": "声之纪",
+    "format": "svg",
+    "illustration": "原创矢量肖像",
+    "license": "站内原创插画",
+    "source": "https://www.wisemusicclassical.com/features/2025/11/takemitsu-at-100/"
   }
 ];

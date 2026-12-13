@@ -22,11 +22,23 @@ test('one scene per track, no extra beats, no omitted recordings, and continuous
 test('back crosses to the previous chapter’s last track; all counts come from actual tracks',()=>{
  const first=timeline.offsets[idx('beethoven-choral')];
  const back=trackDestination(timeline,first,-1);
- assert.equal(back.kind,'chapter');assert.equal(back.stage,idx('classical'));assert.equal(back.work,3);
+ assert.equal(back.kind,'chapter');assert.equal(back.stage,idx('classical'));assert.equal(back.work,1);
  assert.equal(trackDestination(timeline,0,-1),null);
  assert.equal(ordinal(1),'一');assert.equal(ordinal(4),'四');assert.equal(ordinal(12),'十二');
  for(const id of ['bruckner','strauss']){
   const stage=idx(id), i=timeline.offsets[stage];
   assert.equal(timeline.events[i].work,0);assert.equal(trackDestination(timeline,i,1).kind,'chapter');
  }
+});
+
+test('the revised Classical, Beethoven and Mahler playlists are exact',()=>{
+ const keys=id=>movements[idx(id)].works.map(w=>w[2]);
+ assert.deepEqual(keys('classical'),['jupiter','haydn-surprise']);
+ assert.deepEqual(keys('beethoven-choral'),['beethoven7-finale','beethoven9-choral']);
+ assert.equal(idx('romantic-late'),12);
+ assert.deepEqual(keys('romantic-late'),['mahler2-coda','mahler9-first']);
+ assert.deepEqual(keys('rachmaninoff'),['rach2-first','sibelius5-climax']);
+ assert.ok(keys('shostakovich').includes('prokofiev2-storm'));
+ assert.deepEqual(keys('messiaen'),['messiaen-warbler','messiaen-turangalila','takemitsu-asterism']);
+ assert.deepEqual(keys('spectral'),['grisey-partiels','murail-gondwana']);
 });
