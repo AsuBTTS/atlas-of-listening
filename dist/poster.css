@@ -357,3 +357,11 @@ dialog a{color:var(--hi);text-decoration:none;border-bottom:1px solid color-mix(
 
 /* Reserve the portrait's layout during a cold jump, without flashing the previous image. */
 .portrait[data-state="loading"]{visibility:hidden}
+
+/* Late Romantic portraits and relief are composed around the same central negative space. */
+#poster[data-chapter="bruckner"]{--head-w:53%;--portrait-x:70%;--portrait-y:14%;--portrait-w:22%;--portrait-h:75%;--portrait-pos:50% 24%;--cut:polygon(6% 2%,97% 0,100% 98%,0 94%);--stamp-x:53%;--stamp-y:-31%}
+#poster[data-chapter="strauss"]{--head-w:55%;--portrait-x:70%;--portrait-y:11%;--portrait-w:23%;--portrait-h:79%;--portrait-pos:50% 23%;--cut:polygon(3% 2%,100% 7%,92% 96%,0 100%);--stamp-x:54%;--stamp-y:-31%}
+@media(max-width:760px){
+ #poster:is([data-chapter="bruckner"],[data-chapter="strauss"]) .portrait{left:54%;right:auto;width:40%}
+ #poster:is([data-chapter="bruckner"],[data-chapter="strauss"]) .float{left:5%;top:30%;width:48%;height:42%}
+}

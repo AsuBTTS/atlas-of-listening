@@ -1,20 +1,20 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="声之纪：二十六幕交互式音乐海报。从格里高利圣咏，听到马勒、利盖蒂与频谱主义。"><meta name="theme-color" content="#dabb7d"><title>声之纪 · 流动的音乐海报</title>
+<meta name="description" content="声之纪：二十八幕交互式音乐海报。从格里高利圣咏，听到马勒、利盖蒂与频谱主义。"><meta name="theme-color" content="#dabb7d"><title>声之纪 · 流动的音乐海报</title>
 <link rel="preload" href="fonts/serif-sc-900.woff2?v=15" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-500.woff2?v=15" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="poster.css?v=20"><script type="module" src="poster.mjs?v=20"></script></head>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="poster.css?v=21"><script type="module" src="poster.mjs?v=21"></script></head>
 <body>
 <main id="journey">
 <div id="poster">
  <header class="mast">
   <a class="brand" href="#medieval"><b>声之纪</b><span>ATLAS OF<br>LISTENING</span></a>
-  <p class="count" aria-live="polite"><span class="count-label">第</span><b id="count-now">01</b><span class="count-sep"></span><span id="count-all">26</span><span class="count-label">幕</span></p>
+  <p class="count" aria-live="polite"><span class="count-label">第</span><b id="count-now">01</b><span class="count-sep"></span><span id="count-all">28</span><span class="count-label">幕</span></p>
   <div class="controls"><button type="button" id="sound-play" class="pill pill-solid">播放音乐</button><button type="button" id="motion" class="pill">停用动效</button><button type="button" id="index-open" class="pill pill-menu" aria-haspopup="dialog">目录</button></div>
  </header>
  <div class="field" id="field">
   <span class="grid-lines" aria-hidden="true"></span>
   <span class="glow" aria-hidden="true"></span>
   <span class="stamp" id="stamp" aria-hidden="true"></span>
-  <span class="edge-note" aria-hidden="true">ATLAS OF LISTENING — 声之纪 — 26 MOVEMENTS</span>
+  <span class="edge-note" aria-hidden="true">ATLAS OF LISTENING — 声之纪 — 28 MOVEMENTS</span>
   <span class="edge-era" id="edge-era" aria-hidden="true"></span>
   <svg class="plate" id="ink" aria-hidden="true" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"></svg>
   <img id="chorus-art" src="art/chorus.svg?v=16" alt="牵手起舞的众生，抽象黑色剪影" hidden><div class="float" id="relief" aria-hidden="true"></div>
@@ -22,22 +22,22 @@
   <div class="head" id="head"><p class="code"><span class="num" id="num">01</span><i class="rule" aria-hidden="true"></i><span id="code"></span></p><p class="period" id="period"></p><h1 id="title"></h1></div>
   <section class="cue" id="cue" aria-labelledby="cue-title"><p class="beat-ix" id="beat-ix" aria-hidden="true"></p><h2 id="cue-title"></h2><p id="cue-copy"></p><div class="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="now-title"></span><button type="button" id="listen-open" aria-haspopup="dialog">曲目</button><button type="button" id="queue-stop" hidden>取消连播</button></div><p id="audio-status" role="status"></p></section>
  </div>
- <nav class="dock" aria-label="按拍推进"><span class="progress" aria-hidden="true"><i></i></span><button type="button" id="back">上一拍</button><div id="rail" class="rail" role="group" aria-label="跳到时代"></div><button type="button" id="next">下一拍</button></nav>
+ <nav class="dock" aria-label="逐首聆听"><span class="progress" aria-hidden="true"><i></i></span><button type="button" id="back">上一首</button><div id="rail" class="rail" role="group" aria-label="跳到时代"></div><button type="button" id="next">下一首</button></nav>
  <audio id="audio" playsinline preload="auto"></audio>
 </div>
 <div id="spacer" aria-hidden="true"></div>
 </main>
 <div id="intro" class="intro" hidden>
  <div class="intro-inner">
-  <p class="intro-kicker">ATLAS OF LISTENING · 二十六幕交互式音乐海报</p>
+  <p class="intro-kicker">ATLAS OF LISTENING · 二十八幕交互式音乐海报</p>
   <h2 class="intro-title" aria-label="声之纪"><span>声</span><span>之</span><span>纪</span></h2>
   <p class="intro-lede">从格里高利圣咏出发，一拍一拍听到马勒、利盖蒂与频谱主义。</p>
   <div class="intro-actions"><button type="button" id="intro-start" class="pill pill-solid pill-lg">开始聆听</button><button type="button" id="intro-quiet" class="pill pill-lg">静音浏览</button></div>
-  <p class="intro-hint">滚动，或按 ← → 键，按拍推进</p>
+  <p class="intro-hint">滚动，或按 ← → 键，逐首聆听</p>
  </div>
  <div class="intro-eras" aria-hidden="true"><span>中世纪</span><span>文艺复兴</span><span>巴洛克</span><span>古典主义</span><span>浪漫主义</span><span>现代</span><span>当代</span></div>
 </div>
-<dialog id="index" class="sheet-full" aria-labelledby="index-title"><button class="close" type="button" data-close aria-label="关闭目录">×</button><p class="mini">ATLAS OF LISTENING · CONTENTS</p><h2 id="index-title">二十六幕</h2><div id="chapter-list"></div></dialog>
+<dialog id="index" class="sheet-full" aria-labelledby="index-title"><button class="close" type="button" data-close aria-label="关闭目录">×</button><p class="mini">ATLAS OF LISTENING · CONTENTS</p><h2 id="index-title">二十八幕</h2><div id="chapter-list"></div></dialog>
 <dialog id="listening" class="sheet-side" aria-labelledby="listening-title"><button class="close" type="button" data-close aria-label="关闭曲目">×</button><p class="mini">LISTENING ROOM</p><h2 id="listening-title">本幕曲目</h2><button type="button" id="play-all" class="pill" aria-pressed="false">从头连播本幕</button><div id="work-list"></div><div class="credits"><p id="audio-credit"></p><div id="portrait-credit"></div></div><details id="listening-references" hidden><summary>延伸资料（不进入站内播放队列）</summary><ul id="listening-reference-list"></ul></details></dialog>
 <dialog id="performance" class="sheet-center" aria-labelledby="performance-title"><button class="close" type="button" data-close aria-label="关闭演出">×</button><p class="mini">OFFICIAL PERFORMANCE</p><h2 id="performance-title"></h2><div id="performance-player"></div><p id="performance-credit"></p><button type="button" id="recording-next" class="pill">下一首 / 返回</button></dialog>
 <noscript><p>需要启用 JavaScript 才能翻阅互动海报。仍可打开 <a href="archive.html">静态资料</a>。</p></noscript>

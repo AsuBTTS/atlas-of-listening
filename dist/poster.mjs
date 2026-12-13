@@ -1,11 +1,12 @@
-import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=19';
+import {movements as allPanels,eras,creatorNames} from './movements.mjs?v=21';
 import {setupChrome} from './chrome.mjs?v=20';
-import {plate} from './plates.mjs?v=12';
-import {master,media,film} from './recordings.mjs?v=19';
+import {plate} from './plates.mjs?v=21';
+import {master,media,film} from './recordings.mjs?v=21';
 import {fitRelief} from './layout.mjs?v=12';
-import {createFloat} from './poster-space.mjs?v=20';
-import portraitManifest from './portrait-manifest.mjs?v=20';
-import {createStageWarmup} from './warmup.mjs?v=20';
+import {createFloat} from './poster-space.mjs?v=21';
+import portraitManifest from './portrait-manifest.mjs?v=21';
+import {trackDestination} from './listening-nav.mjs?v=21';
+import {createStageWarmup} from './warmup.mjs?v=21';
 
 // Native recordings and authorised embedded players share the main playlist.
 const panels=allPanels.map(panel=>{
@@ -57,7 +58,7 @@ const closestHash=()=>{
  return Math.max(0,i);
 };
 const nm=id=>folk.get(id)?.name||creatorNames[id]||({machaut:'马肖',josquin:'若斯坎',gesualdo:'杰苏阿尔多',bach:'巴赫',handel:'亨德尔',beethoven:'贝多芬',mozart:'莫扎特',haydn:'海顿',chopin:'肖邦',mahler:'马勒',boulez:'布列兹',messiaen:'梅西安',ligeti:'利盖蒂',reich:'史蒂夫·赖希',glass:'菲利普·格拉斯',grisey:'格里塞',cage:'凯奇'}[id]||id);
-const text=(node,value)=>{node.textContent=value;};
+const text=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
 function link(label,url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;return a;}
 function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b;}
 function hasClip(w){return master(w[2]);}
@@ -70,7 +71,7 @@ const portraitPath=id=>{
 const workFace=(p,w)=>w&&w[0]!=='chant'?w[0]:p.face;
 const faceForBeat=(p,j)=>workFace(p,p.works[p.workByBeat?.[j]??0]);
 const warmup=createStageWarmup({
- panels,faceForBeat,portraitPath,
+ panels,faceForBeat,faceForWork:(p,i)=>p.works[i]&&workFace(p,p.works[i]),portraitPath,
  art(p){const svg=document.createElementNS(ink.namespaceURI,'svg');svg.innerHTML=plate(p.plate);return svg;},
  warm3D:p=>float?.prepare(p),retain3D:ids=>float?.retain(ids),
 });
@@ -103,9 +104,10 @@ function choose(i,auto=true){
  if(currentWork!==i)closeFilm();
  currentWork=i;
  renderFace(workFace(field,w));
- warmup.window(stage,beat,portraitID);
+ warmup.window(stage,beat,portraitID,currentWork);
  const m=hasClip(w);text($('now-title'),nm(w[0])+' · '+w[1]);sound.select(m,auto);
  if(!m&&film(w[2])){$('sound-play').textContent='播放录音';text($('audio-status'),'点一下，用站内播放器打开录音');}
+ paintCue();syncDock();
  if($('listening').open)paintListening();
 }
 function paintListening(){
@@ -239,51 +241,79 @@ function renderStage(i){
  if(panels[stage-1]&&!$('index').open)history.replaceState(null,'','#'+field.id);
  else if(location.hash&&location.hash!=='#'+field.id)history.replaceState(null,'','#'+field.id);
 }
-function renderBeat(j,ix){
- beat=j;const [t,c,next]=field.beats[j];text($('cue-title'),t);text($('cue-copy'),c);
- text($('next'),next);$('back').disabled=ix===0;
- post.dataset.beat=String(j);chrome.beat(j,field.beats.length,motion);
- const follow=field.workByBeat?.[j];
- const prior=field.workByBeat?.[j===0?1:0];
- if(!field.works.length){renderFace(field.face);warmup.window(stage,beat,portraitID);}
+function paintCue(){
+ const [title,copy]=field.beats[beat];
+ const featured=field.workByBeat?.[beat]??(beat===0?0:1);
+ const extra=currentWork>=0&&currentWork!==featured;
+ text($('cue-title'),extra?'本幕选听':title);
+ text($('cue-copy'),extra?'第 '+(currentWork+1)+' 首，共 '+field.works.length+' 首。':copy);
+}
+function syncDock(){
+ const ahead=trackDestination(panels,stage,beat,currentWork,1),behind=trackDestination(panels,stage,beat,currentWork,-1);
+ const next=$('next'),back=$('back');
+ text(next,ahead.kind==='track'?'下一首':ahead.kind==='restart'?'从头再听':'下一幕');
+ text(back,behind?.kind==='chapter'?'上一幕':'上一首');
+ back.disabled=!behind;
+ const label=(where,el)=>{
+  const w=where&&panels[where.stage].works[where.work];
+  el.setAttribute('aria-label',el.textContent+(w?'：'+nm(w[0])+' · '+w[1]:''));
+ };
+ label(ahead,next);label(behind,back);
+ if(currentWork>=0)post.dataset.work=String(currentWork+1);
+ else delete post.dataset.work;
+}
+function renderBeat(j,explicit){
+ const changed=beat!==j;
+ beat=j;post.dataset.beat=String(j);
+ const follow=field.workByBeat?.[j],prior=field.workByBeat?.[j===0?1:0];
+ if(!field.works.length){renderFace(field.face);warmup.window(stage,beat,portraitID,currentWork);}
+ else if(Number.isInteger(explicit))choose(explicit);
  else if(currentWork<0||(!continuous&&follow!==undefined&&follow!==prior&&follow!==currentWork))choose(follow??0);
+ paintCue();syncDock();
+ if(changed)chrome.beat(j,field.beats.length,motion);
+}
+function navigateTrack(delta){
+ const dest=trackDestination(panels,stage,beat,currentWork,delta);if(!dest)return;
+ if(continuous)setContinuous(false);
+ if(dest.stage===stage&&dest.beat===beat)choose(dest.work);
+ else go(absolute(dest.stage,dest.beat),dest.work);
 }
 let lastFlow='';
-function readScroll(){
+function readScroll(explicit){
  frame=0;const u=clamp(window.scrollY/step,0,events.length-1);
  const ix=clamp(Math.floor(u+.32),0,events.length-1);const [i,j]=events[ix];
  if(i!==stage){renderStage(i);beat=-1;}
- if(beat!==j)renderBeat(j,ix);
+ if(beat!==j||Number.isInteger(explicit))renderBeat(j,explicit);
  const amount=motion?clamp((u-i*2+.16)*.88,.04,1):j;
  const flow=amount.toFixed(3);
  if(flow!==lastFlow){lastFlow=flow;ink.style.setProperty('--flow',flow);relief.style.setProperty('--flow',flow);float?.input(amount);}
  if(tickMark!==ix){tickMark=ix;post.dataset.step=String(ix);progressNode.style.setProperty('--progress',(events.length>1?ix/(events.length-1):1).toFixed(4));}
 }
-function queue(){if(!frame)frame=requestAnimationFrame(readScroll)}
+function queue(){if(!frame)frame=requestAnimationFrame(()=>readScroll())}
 window.addEventListener('scroll',queue,{passive:true});
-function go(ix,smooth=true){
+function go(ix,work){
  const cell=clamp(ix,0,events.length-1);
  scrollTo({top:cell*step,behavior:'instant'});
  if(frame){cancelAnimationFrame(frame);frame=0;}
- readScroll();
+ readScroll(work);
 }
 function size(){
  const keep=tickMark<0?absolute(closestHash(),0):tickMark;
  step=Math.max(165,Math.round(post.getBoundingClientRect().height*.40));
- controls.style.height=((events.length-1)*step+4)+'px';go(keep,false);
+ controls.style.height=((events.length-1)*step+4)+'px';go(keep);
 }
 let viewportWidth=innerWidth,viewportHeight=innerHeight;
 window.addEventListener('resize',()=>{if(Math.abs(innerWidth-viewportWidth)>12||Math.abs(innerHeight-viewportHeight)>95){viewportWidth=innerWidth;viewportHeight=innerHeight;size();}});
-window.addEventListener('hashchange',()=>go(absolute(closestHash(),0),false));
-$('back').onclick=()=>go(tickMark-1);$('next').onclick=()=>go(tickMark===events.length-1?0:tickMark+1);
+window.addEventListener('hashchange',()=>go(absolute(closestHash(),0)));
+$('back').onclick=()=>navigateTrack(-1);$('next').onclick=()=>navigateTrack(1);
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.closest('button,a,input'))return;
- if(e.key==='ArrowRight'||e.code==='Space'){e.preventDefault();go(tickMark+1);}
- if(e.key==='ArrowLeft'){e.preventDefault();go(tickMark-1);}
+ if(e.key==='ArrowRight'||e.code==='Space'){e.preventDefault();navigateTrack(1);}
+ if(e.key==='ArrowLeft'){e.preventDefault();navigateTrack(-1);}
 });
-eras.forEach((era,i)=>{$('rail').append(button(era,()=>go(absolute(panels.findIndex(p=>p.era===i),0),false)));});
+eras.forEach((era,i)=>{$('rail').append(button(era,()=>go(absolute(panels.findIndex(p=>p.era===i),0),0)));});
 panels.forEach((p,i)=>{
- const n=button('',()=>{$('index').close();go(absolute(i,0),false)}), title=document.createElement('b'),period=document.createElement('small');
+ const n=button('',()=>{$('index').close();go(absolute(i,0),0)}), title=document.createElement('b'),period=document.createElement('small');
  const no=document.createElement('span');no.className='no';no.textContent=String(i+1).padStart(2,'0');
  title.textContent=p.title;period.textContent=eras[p.era]+' · '+p.period;n.append(no,title,period);n.style.setProperty('--c',p.colors[2]);$('chapter-list').append(n);
 });

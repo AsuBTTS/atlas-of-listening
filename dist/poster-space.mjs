@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {idle} from './warmup.mjs?v=20';
+import {idle} from './warmup.mjs?v=21';
 const PI=Math.PI, tau=PI*2;
 const vec=(x,y,z=0)=>new T.Vector3(x,y,z);
 const pseudo=i=>{const t=Math.sin(i*318.123+1.11)*43758.5453;return t-Math.floor(t)};
@@ -16,7 +16,28 @@ function sample(n,f){return Array.from({length:n},(_,i)=>f(i/(n-1),i));}
 function sculpture(k,g,accent,second){
  const a=material(accent),b=material(second),c=material(new T.Color(accent).lerp(new T.Color('#f6ebcc'),.51));
  let anim=()=>{};
- if(k==='script'||k==='arches'){
+ if(k==='cathedral'){
+  const ribs=[];
+  for(let i=0;i<7;i++){
+   const z=(i-3)*.28;
+   const spine=new T.CatmullRomCurve3([vec(-1.04,-1.25,z),vec(-1.04,.05,z),vec(-.73,.66,z),vec(0,1.25,z),vec(.73,.66,z),vec(1.04,.05,z),vec(1.04,-1.25,z)]);
+   ribs.push(mesh(g,new T.TubeGeometry(spine,48,.046+i*.002,6,false),i%3===0?b:i%2?a:c));
+  }
+  anim=(p,t)=>ribs.forEach((o,i)=>{
+   o.position.set(Math.sin(i+t*.4)*.07*p,(i-3)*p*.045,(i-3)*.14*p);
+   o.rotation.y=(i-3)*.06*p;
+  });
+ }else if(k==='sunrise'){
+  const sun=mesh(g,new T.IcosahedronGeometry(.48,2),c);
+  const discs=Array.from({length:5},(_,i)=>ring(g,.53+i*.17,.022,i%2?b:a));
+  const horizon=mesh(g,new T.BoxGeometry(2.9,.035,.08),b,0,-.69,0);
+  anim=(p,t)=>{
+   const y=-.25+p*.69;
+   sun.position.y=y;sun.rotation.y=t*.19;
+   discs.forEach((o,i)=>{o.position.set(0,y,-.12*i);o.rotation.set(.16+i*.075,.1+Math.sin(t*.6+i*.7)*.16*p,.02*i);o.scale.setScalar(.76+p*.27);});
+   horizon.scale.x=1+p*.11;
+  };
+ }else if(k==='script'||k==='arches'){
   const ribs=[];
   for(let i=0;i<7;i++){
    let o=strip(g,sample(35,t=>{let h=(t-.5)*PI;return vec((1.31+i*.05)*Math.sin(h),-.46+(k==='script'?Math.pow(Math.cos(h),.70):Math.cos(h))*1.61,0)}),.035+i*.006,i%2?a:c);

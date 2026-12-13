@@ -319,5 +319,23 @@ export default [
     "artist": "Henri Manuel／法国国家图书馆",
     "source": "https://commons.wikimedia.org/wiki/File:Maurice_Ravel_-_Henri_Manuel_-_btv1b8423961b.jpg",
     "license": "公有领域"
+  },
+  {
+    "id": "bruckner",
+    "name": "布鲁克纳",
+    "life": "1824–1896",
+    "tag": "1894 年维也纳肖像",
+    "artist": "Josef Löwy",
+    "license": "公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:Bruckner_final_years.jpg"
+  },
+  {
+    "id": "strauss",
+    "name": "理查·施特劳斯",
+    "life": "1864–1949",
+    "tag": "1894 年魏玛肖像",
+    "artist": "Friedrich Hertel / Atelier Hertel",
+    "license": "公有领域",
+    "source": "https://commons.wikimedia.org/wiki/File:Richard_Strauss_1894.jpg"
   }
 ];

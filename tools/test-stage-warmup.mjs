@@ -24,13 +24,13 @@ test('adjacent beats and chapters predecode; urgent navigation uses the prepared
  warmup.art(list[0]);
  const first=warmup.portrait('a0',true);
  warmup.window(0,0,'a0');flush();
- assert.deepEqual(images.map(x=>x.src),['a0.webp','a1.webp','b0.webp']);
+ assert.deepEqual(images.map(x=>x.src),['a0.webp','b0.webp','a1.webp']);
  assert.deepEqual(modelJobs,['b','c']);
  assert.equal(warmup.art(list[1]).id,'b');assert.deepEqual(built,['a','b','c']);
  images.forEach(img=>img.complete());
  await Promise.all([first.promise,warmup.portrait('b0').promise]);flush();
  const prepared=warmup.portrait('b0',true);
- assert.equal(prepared.ready,true);assert.equal(prepared.img,images[2]);
+ assert.equal(prepared.ready,true);assert.equal(prepared.img,images[1]);
  assert.equal(images.some(img=>img.src==='g0.webp'),false);
  warmup.window(6,0,'g0');
  assert.notEqual(warmup.portrait('b0',true),prepared,'distant decoded assets should be released');
