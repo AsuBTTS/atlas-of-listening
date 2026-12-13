@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="声之纪：二十八幕交互式音乐海报。从格里高利圣咏，听到马勒、利盖蒂与频谱主义。"><meta name="theme-color" content="#dabb7d"><title>声之纪 · 流动的音乐海报</title>
 <link rel="preload" href="fonts/serif-sc-900.woff2?v=15" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-500.woff2?v=15" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="poster.css?v=21"><script type="module" src="poster.mjs?v=21"></script></head>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="poster.css?v=22"><script type="module" src="poster.mjs?v=22"></script></head>
 <body>
 <main id="journey">
 <div id="poster">
@@ -20,7 +20,7 @@
   <img id="chorus-art" src="art/chorus.svg?v=16" alt="牵手起舞的众生，抽象黑色剪影" hidden><div class="float" id="relief" aria-hidden="true"></div>
   <button type="button" class="portrait" id="face" aria-haspopup="dialog" hidden><span id="face-name"></span></button>
   <div class="head" id="head"><p class="code"><span class="num" id="num">01</span><i class="rule" aria-hidden="true"></i><span id="code"></span></p><p class="period" id="period"></p><h1 id="title"></h1></div>
-  <section class="cue" id="cue" aria-labelledby="cue-title"><p class="beat-ix" id="beat-ix" aria-hidden="true"></p><h2 id="cue-title"></h2><p id="cue-copy"></p><div class="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="now-title"></span><button type="button" id="listen-open" aria-haspopup="dialog">曲目</button><button type="button" id="queue-stop" hidden>取消连播</button></div><p id="audio-status" role="status"></p></section>
+  <section class="cue" id="cue" aria-labelledby="cue-title"><p class="track-ix" id="track-ix" aria-live="polite"></p><h2 id="cue-title"></h2><p id="cue-copy"></p><div class="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="now-title"></span><button type="button" id="listen-open" aria-haspopup="dialog">曲目</button><button type="button" id="queue-stop" hidden>取消连播</button></div><p id="audio-status" role="status"></p></section>
  </div>
  <nav class="dock" aria-label="逐首聆听"><span class="progress" aria-hidden="true"><i></i></span><button type="button" id="back">上一首</button><div id="rail" class="rail" role="group" aria-label="跳到时代"></div><button type="button" id="next">下一首</button></nav>
  <audio id="audio" playsinline preload="auto"></audio>
@@ -31,7 +31,7 @@
  <div class="intro-inner">
   <p class="intro-kicker">ATLAS OF LISTENING · 二十八幕交互式音乐海报</p>
   <h2 class="intro-title" aria-label="声之纪"><span>声</span><span>之</span><span>纪</span></h2>
-  <p class="intro-lede">从格里高利圣咏出发，一拍一拍听到马勒、利盖蒂与频谱主义。</p>
+  <p class="intro-lede">从格里高利圣咏出发，一首一首听到马勒、利盖蒂与频谱主义。</p>
   <div class="intro-actions"><button type="button" id="intro-start" class="pill pill-solid pill-lg">开始聆听</button><button type="button" id="intro-quiet" class="pill pill-lg">静音浏览</button></div>
   <p class="intro-hint">滚动，或按 ← → 键，逐首聆听</p>
  </div>

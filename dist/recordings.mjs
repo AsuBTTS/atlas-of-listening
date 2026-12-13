@@ -63,7 +63,7 @@ const externalAudio={
  'schoenberg-pierrot':['Paula Robison 等（未改动原录音）','https://imslp.org/wiki/Special:ReverseLookup/315809','https://ks15.imslp.org/files/imglnks/usimg/4/43/IMSLP315809-PMLP09729-schoenberg_op21.mp3','CC BY-NC-ND 4.0 · 站内播放'],
  'schumann-dream':['《Diaries: Schumann》（PENTATONE）','diaries-schumann','5187128/PTC5187128_01_07_044k_2ch_60sec.mp3'],
  'schumann-arabeske':['《Diaries: Schumann》（PENTATONE）','diaries-schumann','5187128/PTC5187128_01_14_044k_2ch_60sec.mp3'],
- 'rach2-first':['陈萨，钢琴（PENTATONE）','rachmaninov-piano-concerto-no-2-in-c-minor-op-18-sa-chen','5186944/track-2.mp3'],
+ 'rach2-first':['Musopen（原档未署演奏者）','https://commons.wikimedia.org/wiki/File:Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor,_op._18_-_i._moderato.ogg','https://upload.wikimedia.org/wikipedia/commons/transcoded/6/63/Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor%2C_op._18_-_i._moderato.ogg/Sergei_Rachmaninoff_-_piano_concerto_no._2_in_c_minor%2C_op._18_-_i._moderato.ogg.mp3#t=404.90','Musopen 公有领域录音 · 6:45 再现部'],
  'rach2-slow':['陈萨，钢琴（PENTATONE）','rachmaninov-piano-concerto-no-2-in-c-minor-op-18-sa-chen','5186944/track-3.mp3'],
  'ravel-dawn':['Orchestre symphonique de Montréal / Rafael Payare（PENTATONE）','ravel-daphnis-et-chloe-stravinsky-le-sacre-du-printemps','5187665/PTC5187665_01_11_044k_2ch_60sec.mp3'],
  'schoenberg-night':['Orchestre symphonique de Montréal / Rafael Payare（PENTATONE）','schoenberg-pelleas-und-melisande-verklarte-nacht','5187218/PTC5187218_01_13_044k_2ch_60sec.mp3'],
@@ -150,12 +150,13 @@ export function master(key){
  const [performer,filename,k]=m,[license,terms]=rights[k];return {performer,source:C+encodeURIComponent(filename),license,terms,url:'music/'+key+'.mp3?v=12'};
 }
 export function media(box){
- let number=0,choice=null,ready='',blocked=false,manualPause=false;
+ let number=0,choice=null,ready='',cue=0,blocked=false,manualPause=false;
  const player=box.audio;
  function set(label,mode){box.state(label,mode);box.button.dataset.state=mode;}
  function play(){
   if(!ready)return;
   blocked=false;player.muted=false;player.volume=1;
+  if(player.ended&&cue>0)player.currentTime=cue;
   const hit=number;
   player.play().then(()=>{if(hit===number&&!player.paused)set('正在播放','playing')}).catch(e=>{
    if(hit!==number||e.name==='AbortError')return;
@@ -164,21 +165,37 @@ export function media(box){
   });
  }
  function select(track,auto=true){
-  number++;choice=track;blocked=false;ready='';player.pause();player.removeAttribute('src');player.load();
-  if(!track){set('可打开曲目中的演出入口','external');return;}
+  number++;choice=track;blocked=false;ready='';cue=0;player.pause();
+  if(!track){player.removeAttribute('src');player.load();set('点「播放」打开站内录音','external');return;}
+  ready=track.url;
+  cue=Number(ready.match(/#t=(\d+(?:\.\d+)?)/)?.[1]??0);
   set(manualPause&&auto?'已暂停':'录音载入中…',manualPause&&auto?'paused':'loading');
-  ready=track.url;player.src=ready;
+  if(player.getAttribute('src')===ready)player.load();
+  else player.src=ready;
   if(!manualPause||!auto){manualPause=false;play();}
  }
- player.addEventListener('ended',()=>{set('这段已播完','ended');box.ended?.();});
- player.addEventListener('error',()=>{if(player.getAttribute('src')&&player.error)set('该录音暂时无法播放','error')});
- box.button.addEventListener('click',()=>{
+ function start(){
   if(!choice){box.external();return;}
-  if(!player.paused){manualPause=true;blocked=false;player.pause();set('已暂停','paused');return;}
   manualPause=false;
-  if(ready){if(player.error&&box.external?.())return;if(player.error){player.src=ready;player.load();}play();}
-  else if(box.button.dataset.state==='error')select(choice,false);
+  if(player.error) {
+   if(box.external?.())return;
+   select(choice,false);return;
+  }
+  play();
+ }
+ function quiet(){
+  manualPause=true;blocked=false;player.pause();
+  if(choice)set('已暂停','paused');
+ }
+ player.addEventListener('loadedmetadata',()=>{
+  if(cue>0&&player.currentTime<cue-.25&&(!Number.isFinite(player.duration)||cue<player.duration))player.currentTime=cue;
+ });
+ player.addEventListener('ended',()=>{set('这段已播完','ended');box.ended?.();});
+ player.addEventListener('error',()=>{if(player.getAttribute('src')&&player.error)set('录音暂时无法播放，点「重试播放」再试一次','error');});
+ box.button.addEventListener('click',()=>{
+  if(!player.paused&&!player.ended){quiet();return;}
+  start();
  });
  document.addEventListener('click',e=>{if(blocked&&!manualPause&&!e.target.closest('button,a')&&ready)play();},{capture:true});
- return {select};
+ return {select,start,quiet};
 }

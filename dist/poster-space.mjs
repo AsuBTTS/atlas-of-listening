@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.js';
-import {idle} from './warmup.mjs?v=21';
+import {idle} from './warmup.mjs?v=22';
 const PI=Math.PI, tau=PI*2;
 const vec=(x,y,z=0)=>new T.Vector3(x,y,z);
 const pseudo=i=>{const t=Math.sin(i*318.123+1.11)*43758.5453;return t-Math.floor(t)};

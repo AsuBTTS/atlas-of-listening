@@ -1,10 +1,11 @@
+import {ordinal} from './listening-nav.mjs?v=22';
 // Interface layer: counters, kinetic type, pointer light and the opening screen.
 // It only decorates; playback, scrolling and layout stay in poster.mjs.
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const ease='cubic-bezier(.2,.8,.2,1)';
 
-export function setupChrome({poster,field,sound,reduced}){
+export function setupChrome({poster,field,reduced,play:playIntro,quiet}){
  const meta=document.querySelector('meta[name="theme-color"]');
  let lastStage=-1;
  let stageAnimations=[], cueAnimations=[];
@@ -47,13 +48,13 @@ export function setupChrome({poster,field,sound,reduced}){
   play(stageAnimations,$('head').querySelector('.rule'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,delay:120,easing:ease,fill:'backwards'});
  }
 
- function beat(j,total,motion){
+ function track(j,total,motion){
   stop(cueAnimations);
-  const box=$('beat-ix');box.replaceChildren();
+  const box=$('track-ix');box.replaceChildren();
   const dots=document.createElement('span');dots.className='dots';
   for(let k=0;k<total;k++){const d=document.createElement('i');if(k===j)d.className='on';dots.append(d);}
-  const label=document.createElement('span');label.textContent='第 '+(j+1)+' 拍';
-  const of=document.createElement('span');of.className='of';of.textContent='共 '+total+' 拍';
+  const label=document.createElement('span');label.textContent='第'+ordinal(j+1)+'曲';
+  const of=document.createElement('span');of.className='of';of.textContent='共'+total+'曲';
   box.append(dots,label,of);
   if(motion)for(const [k,el] of [$('cue-title'),$('cue-copy')].entries())play(cueAnimations,el,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:560,delay:k*60,easing:ease,fill:'backwards'});
  }
@@ -64,9 +65,8 @@ export function setupChrome({poster,field,sound,reduced}){
  function closeIntro(wantSound){
   if(intro.hidden||intro.dataset.leaving)return;
   try{sessionStorage.setItem('atlas-intro','1');}catch{}
-  const playing=sound.dataset.state==='playing';
-  if(wantSound===true&&!playing)sound.click();
-  if(wantSound===false&&playing)sound.click();
+  if(wantSound===true)playIntro();
+  if(wantSound===false)quiet();
   intro.dataset.leaving='true';
   const done=()=>{intro.hidden=true;delete intro.dataset.leaving;document.documentElement.classList.remove('intro-open');};
   if(reduced())done();
@@ -80,5 +80,5 @@ export function setupChrome({poster,field,sound,reduced}){
   requestAnimationFrame(()=>$('intro-start').focus({preventScroll:true}));
  }
 
- return {stage,title,enter,beat};
+ return {stage,title,enter,track};
 }
