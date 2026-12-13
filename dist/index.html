@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="声之纪：二十六幕交互式音乐海报。从格里高利圣咏，听到马勒、利盖蒂与频谱主义。"><title>声之纪 · 流动的音乐海报</title>
+<link rel="stylesheet" href="poster.css?v=13"><script type="module" src="poster.mjs?v=14"></script></head>
+<body>
+<main id="journey">
+<div id="poster">
+ <header class="mast"><a class="brand" href="#medieval">声之纪 <span>ATLAS OF LISTENING</span></a><div class="controls"><button type="button" id="sound-play">播放音乐</button><button type="button" id="motion">停用动效</button><button type="button" id="index-open" aria-haspopup="dialog">目录</button></div></header>
+ <div class="field" id="field">
+  <span class="stamp" id="stamp" aria-hidden="true"></span>
+  <svg class="plate" id="ink" aria-hidden="true" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"></svg>
+  <img id="chorus-art" src="art/chorus.svg?v=13" alt="十三位合唱者的纯黑侧面剪影" hidden><div class="float" id="relief" aria-hidden="true"></div>
+  <button type="button" class="portrait" id="face" aria-haspopup="dialog" hidden><img id="face-image" alt=""><span id="face-name"></span></button>
+  <div class="head" id="head"><p class="code" id="code"></p><p class="period" id="period"></p><h1 id="title"></h1></div>
+  <section class="cue" aria-labelledby="cue-title"><h2 id="cue-title"></h2><p id="cue-copy"></p><div class="now"><span id="now-title"></span><button type="button" id="listen-open" aria-haspopup="dialog">曲目</button><button type="button" id="queue-stop" hidden>取消连播</button></div><p id="audio-status" role="status"></p></section>
+ </div>
+ <nav class="dock" aria-label="按拍推进"><button type="button" id="back">上一拍</button><div id="rail" class="rail" role="group" aria-label="跳到时代"></div><button type="button" id="next">下一拍</button></nav>
+ <audio id="audio" playsinline preload="auto"></audio>
+</div>
+<div id="spacer" aria-hidden="true"></div>
+</main>
+<dialog id="index" aria-labelledby="index-title"><button class="close" type="button" data-close aria-label="关闭目录">×</button><p class="mini">ATLAS OF LISTENING</p><h2 id="index-title">二十六幕</h2><div id="chapter-list"></div></dialog>
+<dialog id="listening" aria-labelledby="listening-title"><button class="close" type="button" data-close aria-label="关闭曲目">×</button><p class="mini">LISTENING ROOM</p><h2 id="listening-title">本幕曲目</h2><button type="button" id="play-all" aria-pressed="false">从头连播本幕</button><div id="work-list"></div><p id="audio-credit"></p><div id="portrait-credit"></div><details id="listening-references" hidden><summary>延伸资料（不进入站内播放队列）</summary><ul id="listening-reference-list"></ul></details></dialog>
+<dialog id="performance" aria-labelledby="performance-title"><button class="close" type="button" data-close aria-label="关闭演出">×</button><p class="mini">OFFICIAL PERFORMANCE</p><h2 id="performance-title"></h2><div id="performance-player"></div><p id="performance-credit"></p><button type="button" id="recording-next">下一首 / 返回</button></dialog>
+<noscript><p>需要启用 JavaScript 才能翻阅互动海报。仍可打开 <a href="archive.html">静态资料</a>。</p></noscript>
+</body></html>

@@ -1,0 +1,164 @@
+const C='https://commons.wikimedia.org/wiki/File:';
+const cc='https://creativecommons.org/';
+const rights={pd:['公有领域',cc+'publicdomain/mark/1.0/'],zero:['CC0 1.0',cc+'publicdomain/zero/1.0/'],sa2:['CC BY-SA 2.0',cc+'licenses/by-sa/2.0/'],sa3:['CC BY-SA 3.0',cc+'licenses/by-sa/3.0/'],sa3de:['CC BY-SA 3.0 DE',cc+'licenses/by-sa/3.0/de/'],sa4:['CC BY-SA 4.0',cc+'licenses/by-sa/4.0/'],by3:['CC BY 3.0',cc+'licenses/by/3.0/'],by4:['CC BY 4.0',cc+'licenses/by/4.0/'],oal:['EFF 开放音频许可 v1','https://www.eff.org/eff-open-audio-license-v1.0']};
+const extraCredits={
+ 'serial-study':['《声之纪》自制听辨示例（不是布列兹原曲）','#darmstadt','原创示例','#darmstadt'],
+ 'liszt-sonata':['Jean Dubé，钢琴 · 第 105 小节起，剪辑节选','https://imslp.org/wiki/Special:ReverseLookup/376100','CC BY-NC-SA 4.0',cc+'licenses/by-nc-sa/4.0/'],
+ 'josquin-ave':['Jquesada123 · 按谱数字演奏','https://imslp.org/wiki/Special:ReverseLookup/883165','CC BY 3.0',cc+'licenses/by/3.0/'],
+};
+const masters={
+ 'machaut-kyrie':['Tetraktys · 按谱数字演奏','Machaut_-_Missa_Notre_Dame_-_Kyrie.ogg','pd'],
+ 'bach-g-fugue':['Formanavt，管风琴','J.S.Bach_–_BWV_578.oga','pd'],
+ 'bach-g-coda':['Formanavt，管风琴（尾段节选）','J.S.Bach_–_BWV_578.oga','pd'],
+ 'liszt-rhapsody2-coda':['Martha Goldstein，钢琴（尾声节选）','Franz_Liszt_-_Second_Hungarian_Rhapsody.ogg','sa2'],
+ 'schoenberg-quartet':['Carmel Quartet / Rona Israel-Kolatt（2007）','Schoenberg_Quartet_No._2_4th_movement.OGG','by3'],
+ 'ravel-water':['Anna Sutyagina，钢琴',"Ravel's_Jeux_d'eau,_M._30_-_Anna_Sutyagina.ogg",'by3'],
+ 'beethoven9-choral':['1923 年历史合唱录音（转录：Old Record Music）','Ode_to_Joy_1923.opus','pd'],
+ 'return-aria':['Kimiko Ishizaka，钢琴（全段）','Kimiko_Ishizaka_-_32_-_Aria_da_Capo_Fine.ogg','zero'],
+ 'liszt-rhapsody2':['Martha Goldstein，钢琴（全曲）','Franz_Liszt_-_Second_Hungarian_Rhapsody.ogg','sa2'],
+ 'debussy-faun':['Midwest Young Artists Symphony Orchestra / Allan Dennis（2024）','Debussy_-_Prelude_to_the_Afternoon_of_a_Faun_-_Symphony_Orchestra.webm','by3'],
+ 'bartok-dances':['Advent Chamber Orchestra / Roxanna Pavel Goldstein（2005–06）','Bartok_-_Romanian_Folk_Dances.ogg','sa2'],
+ 'beethoven7-finale':['John Michel（大提琴编演版）','JOHN_MICHEL_CELLO-BEETHOVEN_SYMPHONY_7_Finale.ogg','sa3'],
+ 'liszt-dream':['Martha Goldstein，钢琴','Franz_Liszt_-_Liebestraum,_Ab_Major.ogg','sa2'],
+ 'wagner-ride':['American Symphony Orchestra（1921 年 Edison 录音）','Richard_Wagner_-_Ride_of_the_Valkyries.ogg','pd'],
+ 'wagner-tristan':['Fulda Symphonic Orchestra / Simon Schindler','Richard_Wagner_-_Tristan_und_Isolde_-_Vorspiel.ogg','oal'],
+ 'tchai-dance':['Musopen Symphony Orchestra',"Tchaikovsky,_Symphony_No._6_in_B_minor,_Op._74,_'Pathetique'_-_II._Allegro_con_gracia.ogg",'zero'],
+ 'tchai-finale':['Musopen Symphony Orchestra',"Tchaikovsky,_Symphony_No._6_in_B_minor,_Op._74,_'Pathetique'_-_IV._Finale_Adagio_lamentoso.ogg",'zero'],
+ 'mahler2-coda':['DuPage Symphony Orchestra / Barbara Schubert（2004）','Mahler_Symphony_no._2,_V._Im_Tempo_des_Scherzos.ogg','zero'],
+ medieval:['Membeth','Dies.irae.ogg','pd'],
+ renaissance:['European Archive Music / Musopen','Missa_Papae_Marcelli_-_II._Gloria.flac','zero'],
+ 'bach-fugue':['Kimiko Ishizaka，钢琴','Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_04_Fugue_No._2_in_C_minor,_BWV_847.ogg','zero'],
+ baroque:['Advent Chamber Orchestra；双簧管：Humbert Lucarelli、Edino Biaggi','Handel_-_Arrival_of_the_Queen_of_Sheba.ogg','sa2'],
+ jupiter:['London Symphony Orchestra / Albert Coates（1927）','PDP-CH_-_London_Symphony_Orchestra_-_Albert_Coates_-_Symphony_No._41_in_C_major,_K._551_(Mozart)_-_1st_Movement_-_4th_Movement_-_Molto_allegro_(first_record)_-_Hmv-d1361-5-0647.flac','pd'],
+ classical:['Fulda Symphonic Orchestra / Simon Schindler','Ludwig_van_Beethoven_-_Symphonie_5_c-moll_-_1._Allegro_con_brio.ogg','oal'],
+ beethoven7:['John Michel（大提琴编演版）','JOHN_MICHEL_CELLO-BEETHOVEN_SYMPHONY_7_Allegretto.ogg','by3'],
+ schubert:['Bernd Krueger（钢琴数字演奏）','Schubert\'s_Sonata_in_B-flat_major,_D._960_-_I._Molto_moderato_-_Bernd_Krueger.ogg','sa3de'],
+ erlkonig:['Ernestine Schumann-Heink（历史录音）','Schubert_-_Schumann-Heink_-_Erlkönig.ogg','pd'],
+ 'chopin-ballade':['Frank Lévy，钢琴','Chopin_Ballade_no._1_in_G_minor,_Op._23_Frank_Lévy.mp3','by4'],
+ 'chopin-four':['录音演奏者见档案','Chopin,_Frédéric_-_Ballade_no._4_in_f_minor,_op._52.ogg','pd'],
+ mahler:['Reinhold Behringer（Virtual Philharmonic 数字演奏）','Mahler_Symphony1_Movement3_VPO.oga','sa4'],
+ 'mahler-adagietto':['Peabody Symphony Orchestra','Mahler_Symphony_No._5,_IV._Adagietto.ogg','zero'],
+ modern:['Laurens Goedhart，钢琴','Clair_de_lune_(Claude_Debussy)_Suite_bergamasque.ogg','by3']
+};
+const P='https://www.pentatonemusic.com/';
+const court='https://www.court-circuit.fr/disque/les-espaces-acoustiques/';
+const bmc='https://info.bmc.hu';
+const lg=bmc+'/legacy/resources/mu/audiofiles/Ligeti/';
+const externalAudio={
+ 'schoenberg-pierrot':['Paula Robison 等（未改动原录音）','https://imslp.org/wiki/Special:ReverseLookup/315809','https://ks15.imslp.org/files/imglnks/usimg/4/43/IMSLP315809-PMLP09729-schoenberg_op21.mp3','CC BY-NC-ND 4.0 · 站内播放'],
+ 'schumann-dream':['《Diaries: Schumann》（PENTATONE）','diaries-schumann','5187128/PTC5187128_01_07_044k_2ch_60sec.mp3'],
+ 'schumann-arabeske':['《Diaries: Schumann》（PENTATONE）','diaries-schumann','5187128/PTC5187128_01_14_044k_2ch_60sec.mp3'],
+ 'rach2-first':['陈萨，钢琴（PENTATONE）','rachmaninov-piano-concerto-no-2-in-c-minor-op-18-sa-chen','5186944/track-2.mp3'],
+ 'rach2-slow':['陈萨，钢琴（PENTATONE）','rachmaninov-piano-concerto-no-2-in-c-minor-op-18-sa-chen','5186944/track-3.mp3'],
+ 'ravel-dawn':['Orchestre symphonique de Montréal / Rafael Payare（PENTATONE）','ravel-daphnis-et-chloe-stravinsky-le-sacre-du-printemps','5187665/PTC5187665_01_11_044k_2ch_60sec.mp3'],
+ 'schoenberg-night':['Orchestre symphonique de Montréal / Rafael Payare（PENTATONE）','schoenberg-pelleas-und-melisande-verklarte-nacht','5187218/PTC5187218_01_13_044k_2ch_60sec.mp3'],
+ 'reich-eighteen':['Steve Reich and Musicians（Nonesuch）','https://www.nonesuch.com/albums/music-18-musicians','https://d2cstorage-a.akamaihd.net/nonesuch/music/603497092260/603497092260_01_30sec.mp3'],
+ 'ligeti-clocks':['布达佩斯音乐中心档案试听',bmc+'/en/compositions/1112887729-clocks-and-clouds',lg+'clock_and_clouds/clock_and_clouds_1min.mp3','音乐中心试听'],
+ 'ligeti-atmos':['布达佩斯音乐中心档案试听',bmc+'/en/compositions/1112887721-atmosph232res',lg+'atmospheres/atmospheres_1min.mp3','音乐中心试听'],
+ 'ligeti-poeme':['布达佩斯音乐中心档案试听',bmc+'/en/compositions/1112887806-po232me-symphonique',lg+'poeme_symphonique/poeme_symphonique_1min.mp3','音乐中心试听'],
+ 'ligeti-lontano':['布达佩斯音乐中心档案试听',bmc+'/en/compositions/1112887763-lontano',lg+'lontano/lontano_1min.mp3','音乐中心试听'],
+ 'murail-gondwana':['Orchestre National de France / Yves Prin','https://www.tristanmurail.com/en/discographie.html','https://www.tristanmurail.com/audio/TR1572.mp3','作曲家官网试听'],
+ 'vivaldi-spring':['Arabella Steinbacher / Münchener Kammerorchester（PENTATONE）','four-seasons','5186746/track-3.mp3'],
+ 'schubert-linden':['Ian Bostridge / Thomas Adès（PENTATONE）','schubert-famous-pieces','5186931/track-16.mp3'],
+ 'scriabin-ecstasy':['JoAnn Falletta 指挥（GSI Artists）','https://www.gsiartists.com/joann-falletta-scriabin/','https://www.gsiartists.com/wp-content/uploads/2023/01/Scriabin-The-Poem-of-Ecstacy.wav#t=1132.65','经纪机构官方录音 · 终段高潮'],
+ 'shosta7':['Czech Philharmonic / Semyon Bychkov（PENTATONE）','shostakovich-symphonies-nos-5-7','5187660/PTC5187660_02_01_044k_2ch_60sec.mp3'],
+ 'messiaen-curlew':['Pierre-Laurent Aimard，钢琴（PENTATONE）','messiaen-catalogue-doiseaux','5186670/track-13.mp3'],
+ schubert:['Francesco Piemontesi，钢琴（PENTATONE）','schubert-last-piano-sonatas','5186742/track-11.mp3'],
+ 'debussy-mer':['Luxembourg Philharmonic / Gustavo Gimeno（PENTATONE）','debussy-la-mer','5186627/track-1.mp3'],
+ 'mahler9-finale':['Czech Philharmonic / Semyon Bychkov（PENTATONE）','gustav-mahler-symphonies-1-9','5187490/PTC5187490_11_04_044k_2ch_60sec.mp3'],
+ jupiter:['NDR Radiophilharmonie / Andrew Manze（PENTATONE，2019 发行）','mozart-symphonies-40-41','5186757/track-9.mp3'],
+ 'beethoven7-finale':['NDR Radiophilharmonie / Andrew Manze（PENTATONE，2020 发行）','beethoven-symphonies-5-7','5186814/track-9.mp3'],
+ classical:['NDR Radiophilharmonie / Andrew Manze（PENTATONE，2020 发行）','beethoven-symphonies-5-7','5186814/track-1.mp3'],
+ 'wagner-ride':['Rundfunk-Sinfonieorchester Berlin / Marek Janowski（PENTATONE）','richard-wagner-die-walkure','5186407/track-33.mp3'],
+ 'rite-augurs':['Frankfurt Radio Symphony / Andrés Orozco-Estrada（PENTATONE）','igor-stravinsky-the-rite-of-spring-the-firebird-suite-1919','5186556/track-2.mp3'],
+ 'shosta5-finale':['Czech Philharmonic / Semyon Bychkov（PENTATONE）','shostakovich-symphonies-nos-5-7','5187660/PTC5187660_01_04_044k_2ch_60sec.mp3'],
+ 'messiaen-warbler':['Pierre-Laurent Aimard，钢琴（PENTATONE）','messiaen-catalogue-doiseaux','5186670/track-7.mp3'],
+ 'reich-phase':['Nurit Tilles、Edmund Niemann，双钢琴（Nonesuch）','https://www.nonesuch.com/albums/early-works','https://d2cstorage-a.akamaihd.net/nonesuch/music/603497092062/603497092062_02_30sec.mp3'],
+ 'grisey-partiels':['Ensemble Court-Circuit / Pierre-André Valade',court,'https://www.court-circuit.fr/wp-content/uploads/2018/04/G.-Grisey-Les-Espaces-Acoustiques-periode-pour-18-musiciens.mp3','乐团官方音频'],
+ 'grisey-periodes':['Ensemble Court-Circuit / Pierre-André Valade',court,'https://www.court-circuit.fr/wp-content/uploads/2018/04/G.-Grisey-Les-Espaces-Acoustiques-p%C3%A9riode-pour-7-musiciens.mp3','乐团官方音频'],
+};
+const videos={
+ 'machaut-kyrie':['Oxford Camerata / Jeremy Summerly','RGVFOBI4UQ0',0],
+ 'josquin-ave':['The Tallis Scholars / Peter Phillips','Ca14d8rJp3M',0],
+ 'gesualdo-moro':['Calmus Ensemble（环球音乐发行）','FDypjUoaJBw',0],
+ 'haydn-joke':['Emerson String Quartet','9203GGcUnZI',0],
+ 'liszt-sonata':['Krystian Zimerman（Deutsche Grammophon）','GfgBORsUhW4',0],
+ 'schoenberg-pierrot':['Christine Schäfer（唱片发行录音）','41KmFzZeO-s',0],
+ 'stravinsky-petrouchka':['Frankfurt Radio Symphony / Tianyi Lu','qoQburV9hpU',0],
+ 'bartok-strings':['Orchestre Philharmonique de Radio France / Alan Gilbert','HGJcsTtJ188',0],
+ 'shosta8-largo':['Hagen Quartett（Universal Music Group）','Rz2rCAQX3s8',0],
+ 'boulez-structure':['陈必先等，双钢琴（唱片发行录音）','WWK1T3l3lWk',0],
+ 'nono-canto':['Berliner Philharmoniker / Claudio Abbado（Sony Classical）','06Wso30EUkY',0],
+ 'cage-changes':['David Tudor，钢琴（Hat Hut Records）','FRyb47cz5mo',0],
+ 'stockhausen-xi':['Sabine Liebner，钢琴（Wergo）','KiqJLKxyQlY',0],
+ 'messiaen-turangalila':['《图兰加利亚》第一乐章，厂牌发行录音','2-easfsrUzk',0],
+ 'ligeti-atmos':['Frankfurt Radio Symphony / Christoph Eschenbach','E-bemE-bCXQ',0],
+ 'ligeti-poeme':['100 台节拍器，演出记录','EZ3svyRqNd4',0],
+ 'ligeti-lontano':['WDR Sinfonieorchester / Roderick Cox','BBZxLqbRrPQ',0],
+ 'reich-eighteen':['《十八位音乐家的音乐》开篇〈Pulses〉，厂牌发行录音','ewRrkQq_mVU',0],
+ 'glass-einstein':['Philip Glass Ensemble，第一段 Knee Play','FowSeDVoV48',0],
+ 'riley-inc':['Bang on a Can All-Stars','-gCsDeL4WYA',0],
+ 'saariaho-licht':['Avanti Chamber Orchestra / Hannu Lintu（Ondine）','SZYx9X_N-RQ',0],
+ 'beethoven9-choral':['Singapore Symphony Orchestra、合唱团及青年合唱团（2024 年现场）','NDkj2df4pPI',0],
+ 'ligeti-clocks':['Frankfurt Radio Symphony / Alain Altinoglu（2023 年现场）','yS2ci3ovd24',2689],
+};
+export function film(key){
+ if(!videos[key])return null;
+ const [performer,id,start]=videos[key];
+ return {performer,id,start,source:'https://www.youtube.com/watch?v='+id+(start?'&t='+start+'s':'')};
+}
+export function master(key){
+ if(extraCredits[key]){const [performer,source,license,terms]=extraCredits[key];return {performer,source,license,terms,url:'music/'+key+'.mp3?v=12'};}
+ if(externalAudio[key]){
+  const [performer,rawSource,rawURL,kind='厂牌原始试听']=externalAudio[key];
+  const source=rawSource.startsWith('https:')?rawSource:P+'product/'+rawSource+'/';
+  const url=rawURL.startsWith('https:')?rawURL:P+'wp-content/uploads/samples/'+rawURL;
+  return {performer,source,url,license:kind,terms:source,remote:true};
+ }
+ const m=masters[key];
+ if(!m)return null;
+ const [performer,filename,k]=m,[license,terms]=rights[k];return {performer,source:C+encodeURIComponent(filename),license,terms,url:'music/'+key+'.mp3?v=12'};
+}
+export function media(box){
+ let number=0,choice=null,ready='',blocked=false,manualPause=false;
+ const fetched=new Map();const player=box.audio;
+ function set(label,mode){box.state(label,mode);box.button.dataset.state=mode;}
+ function request(key){
+  if(!fetched.has(key.url)){
+   const p=fetch(key.url,{credentials:'same-origin'}).then(r=>{if(!r.ok||!r.headers.get('Content-Type')?.startsWith('audio/'))throw Error('录音文件没载入');return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{fetched.delete(key.url);throw e});
+   fetched.set(key.url,p);
+  }
+  return fetched.get(key.url);
+ }
+ function play(){
+  if(!ready)return;
+  blocked=false;player.muted=false;player.volume=1;
+  const hit=number;
+  player.play().then(()=>{if(hit===number&&!player.paused)set('正在播放','playing')}).catch(e=>{
+   if(hit!==number||e.name==='AbortError')return;
+   if(e.name==='NotAllowedError'){blocked=true;set('点一次播放即可继续听','blocked');}
+   else set('此录音暂时无法播放，可在曲目里打开来源','error');
+  });
+ }
+ function select(track,auto=true){
+  number++;const n=number;choice=track;blocked=false;ready='';player.pause();player.removeAttribute('src');player.load();
+  if(!track){set('可打开曲目中的演出入口','external');return;}
+  set(manualPause&&auto?'已暂停':'录音载入中…',manualPause&&auto?'paused':'loading');
+  if(track.remote){ready=track.url;player.src=ready;if(!manualPause||!auto){manualPause=false;play();}return;}
+  request(track).then(url=>{
+   if(n!==number)return;ready=url;player.src=url;
+   if(!manualPause||!auto){manualPause=false;play();}
+  }).catch(()=>{if(n===number)set('录音没加载成功，点播放重试','error')});
+ }
+ player.addEventListener('ended',()=>{set('这段已播完','ended');box.ended?.();});
+ player.addEventListener('error',()=>{if(player.getAttribute('src')&&player.error)set('该录音暂时无法播放','error')});
+ box.button.addEventListener('click',()=>{
+  if(!choice){box.external();return;}
+  if(!player.paused){manualPause=true;blocked=false;player.pause();set('已暂停','paused');return;}
+  manualPause=false;
+  if(ready){if(player.error){player.src=ready;player.load();}play();}
+  else if(box.button.dataset.state==='error')select(choice,false);
+ });
+ document.addEventListener('click',e=>{if(blocked&&!manualPause&&!e.target.closest('button,a')&&ready)play();},{capture:true});
+ return {select};
+}
